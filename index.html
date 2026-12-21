@@ -1039,12 +1039,28 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
     </div>
 
     <div id="mic">
-      <div class="lab-s rv">A. VOICE OVER &amp; STORYTELLING</div>
+      <div class="lab-s rv">A. VOICE OVER &amp; CONTENT CREATION</div>
       <h3 class="big-title sm hl" id="h-mic" style="margin-top:6px">BEHIND THE <em>MIC.</em></h3>
-      <p class="series rv" dir="rtl" lang="ar" style="--d:.08;margin-top:8px">إحساس مش إحساس</p>
-      <p class="sub rv" style="--d:.1;margin-top:0">Ehsaas Mesh Ehsaas - my creative series. Tap play for a 14-second preview, then watch the full video on Instagram.</p>
+
+      <div class="panel kora-spotlight rv" style="--d:.08;margin:18px 0 22px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:linear-gradient(135deg,rgba(255,61,145,.16),rgba(53,214,232,.1),#090911);border:4px solid #F3F0F5;box-shadow:8px 8px 0 #090911">
+        <img src="assets/kora/logo.png" alt="Kora Fi El Out logo" width="84" height="92" style="width:84px;height:92px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))" />
+        <div style="flex:1 1 260px;min-width:0">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="series" dir="rtl" lang="ar" style="margin:0;font-size:clamp(22px,3vw,30px)">كورة في الأوت</span>
+            <span style="font-family:Bangers,sans-serif;letter-spacing:.08em;font-size:13px;padding:3px 9px;background:#FFB547;color:#090911;border:2px solid #090911">CREATOR · HOST · VOICE-OVER</span>
+          </div>
+          <p class="sub" style="margin:0 0 12px;max-width:none">Creator, writer, and voice-over host of Kora Fi El Out — an independent Arabic satirical football analytics show blending verified stats with comic-book storytelling.</p>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <span style="font-family:Bangers,sans-serif;letter-spacing:.06em;font-size:15px;padding:4px 10px;background:#FF3D91;color:#fff;border:2px solid #090911">2.5M+ VIEWS</span>
+            <span style="font-family:Bangers,sans-serif;letter-spacing:.06em;font-size:15px;padding:4px 10px;background:#35D6E8;color:#090911;border:2px solid #090911">13 EPISODES</span>
+            <span style="font-family:Bangers,sans-serif;letter-spacing:.06em;font-size:15px;padding:4px 10px;background:#17142B;color:#FFB547;border:2px solid #FFB547">5 PLATFORMS</span>
+            <a href="https://korafielout.pages.dev/" target="_blank" rel="noopener noreferrer" style="margin-inline-start:auto;font-family:Bangers,sans-serif;letter-spacing:.08em;font-size:16px;padding:7px 14px;background:#FFB547;color:#090911;border:3px solid #090911;box-shadow:4px 4px 0 #090911;text-decoration:none">VISIT OFFICIAL HUB &rarr;</a>
+          </div>
+        </div>
+      </div>
+
       <div class="vids" id="vids"></div>
-      <p class="note-sm">Previews load only when you press play. Background music pauses while a preview plays.</p>
+      <p class="note-sm">Tap any episode cover to watch directly, or explore the full interactive archive and verified data sources on korafielout.pages.dev.</p>
     </div>
     <span class="pgno" aria-hidden="true"></span>
   </div>
@@ -1336,9 +1352,9 @@ var MIS=[
 ];
 
 var VIDEOS=[
- {t:'لعنة القفص المفتوح',c:'إحساس مش إحساس',en:0,hideT:0,n:'01',u:'https://www.instagram.com/reel/DfSX9CtsGDk/?dlrf=MTRuNWIzbjZjd3gwdQ==',v:'previews/open-cage-preview.mp4',p:'previews/open-cage-preview.jpg'},
- {t:'لعنة الإعادة',c:'إحساس مش إحساس',en:0,hideT:0,n:'02',u:'https://www.instagram.com/reel/DfQKUaDMs8G/?rpxt=NHh4cTFkdG14Mjdj',v:'previews/replay-curse-preview.mp4',p:'previews/replay-curse-preview.jpg'},
- {t:'VERSION تاني',c:'Rap Project',en:1,hideT:1,n:'03',u:'https://www.instagram.com/reel/DffWdDmhzR9/?dlrf=cWN3b2ZsZDc3czJl',v:'previews/version-tani-preview.mp4',p:'previews/version-tani-preview.jpg'}
+ {t:'رود خوليت عن حسام غالي: أكبر فشل في مسيرتي!',c:'كورة في الأوت',badge:'718K+ VIEWS',en:0,hideT:0,n:'01',u:'https://www.youtube.com/shorts/UThCXtm4WWc',v:'',p:'assets/kora/ep7_cover.jpg'},
+ {t:'رافينيا: طردوه من الـ 30.. فرد وسابق ميسي!',c:'كورة في الأوت',badge:'280K+ VIEWS',en:0,hideT:0,n:'02',u:'https://www.youtube.com/shorts/LL32cH1HoEw',v:'',p:'assets/kora/ep9_cover.jpg'},
+ {t:'اختبار صلاح: النتيجة 4-0 بالقاضية!',c:'كورة في الأوت',badge:'TOP EPISODE',en:0,hideT:0,n:'03',u:'https://www.youtube.com/shorts/nkY0PgOu-dM',v:'',p:'assets/kora/ep8_cover.jpg'}
 ];
 var PHOTOS=['SHOT 01','SHOT 02','SHOT 03','SHOT 04','SHOT 05'];
 var PHOTO_ALT=[
@@ -1620,10 +1636,10 @@ $('#certs').innerHTML=CERTS.map(function(c,i){
 
 $('#vids').innerHTML=VIDEOS.map(function(v,i){
  return '<article class="panel vc" style="--d:'+(i*.06)+';--dy:24px" data-i="'+i+'"><div class="top"><span>ISSUE #'+v.n+'</span><span class="cat'+(v.en?' en':'')+'" '+(v.en?'':'dir="rtl" lang="ar"')+'>'+v.c+'</span></div>'+
- '<div class="vm"><img src="'+v.p+'" alt="Comic-cover thumbnail for '+(v.en?'VERSION tani':'video '+v.n)+'" loading="lazy" width="540" height="960"><div class="shade"></div><span class="vbadge">14s PREVIEW</span>'+
- '<button class="play" type="button" aria-label="Play 14-second preview: '+v.t+'"><span class="play-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button>'+
+ '<div class="vm"><img src="'+v.p+'" alt="Comic-cover thumbnail for '+v.t+'" loading="lazy" width="540" height="960"><div class="shade"></div><span class="vbadge">'+(v.badge||'14s PREVIEW')+'</span>'+
+ '<button class="play" type="button" aria-label="Watch episode: '+v.t+'"><span class="play-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button>'+
  (v.hideT?'':'<div class="vt"><div class="t'+(v.en?' en':'')+'" dir="auto" lang="ar">'+v.t+'</div></div>')+'</div>'+
- '<div class="foot"><a class="vlink" href="'+v.u+'" target="_blank" rel="noopener noreferrer">WATCH FULL VIDEO &rarr;</a></div></article>';
+ '<div class="foot"><a class="vlink" href="'+v.u+'" target="_blank" rel="noopener noreferrer">WATCH EPISODE &rarr;</a></div></article>';
 }).join('');
 
 $('#gallery').innerHTML=PHOTOS.map(function(p,i){
@@ -1848,6 +1864,10 @@ $$('.vc').forEach(function(card){
  var d=VIDEOS[+card.dataset.i],media=$('.vm',card);
  $('.play',card).addEventListener('click',function(){
   trackEvent('video_preview_play',{video_title:d.t});
+  if(!d.v){
+   if(d.u)window.open(d.u,'_blank','noopener,noreferrer');
+   return;
+  }
   stopVideo();stopBuddyVoice();
   var v=document.createElement('video');v.src=d.v;v.poster=d.p;v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label','Preview: '+d.t);
   media.appendChild(v);$('.play',card).style.display='none';$('.vbadge',card).style.display='none';var vt=$('.vt',card);if(vt)vt.style.display='none';activeV={card:card,el:v};
@@ -2536,7 +2556,7 @@ Object.assign(AR_UI,{
  'Professional Experience':'الخبرة المهنية','Churn Cut at KANZ':'خفض فقد العملاء في KANZ','Agents Mentored':'موظفون تم تدريبهم',
  'KUWAIT':'الكويت','SAUDI ARABIA':'السعودية','UK':'المملكة المتحدة','EDUCATION':'التعليم','LANGUAGES.':'اللغات.',
  'Voice-over':'تعليق صوتي','Narration':'سرد','Storytelling':'حكي القصص','Creative audio production':'إنتاج صوتي إبداعي','Content creation':'صناعة المحتوى',
- 'ON AIR!':'على الهواء!','A. VOICE OVER & STORYTELLING':'أ. التعليق الصوتي والحكي','Ehsaas Mesh Ehsaas - my creative series. Tap play for a 14-second preview, then watch the full video on Instagram.':'إحساس مش إحساس - سلسلتي الإبداعية. اضغط تشغيل لمعاينة مدتها 14 ثانية، ثم شاهد الفيديو كاملاً على Instagram.',
+ 'ON AIR!':'على الهواء!','A. VOICE OVER & CONTENT CREATION':'أ. التعليق الصوتي وصناعة المحتوى','CREATOR · HOST · VOICE-OVER':'مؤسس ومقدم البرنامج · تعليق صوتي','Creator, writer, and voice-over host of Kora Fi El Out — an independent Arabic satirical football analytics show blending verified stats with comic-book storytelling.':'مؤسس وكاتب ومقدم برنامج كورة في الأوت — برنامج تحليل كورة عربي ساخر مستقل يجمع بين الأرقام الموثّقة والسرد القصصي بأسلوب الكوميكس.','2.5M+ VIEWS':'+2.5 مليون مشاهدة','13 EPISODES':'13 حلقة','5 PLATFORMS':'5 منصات','VISIT OFFICIAL HUB →':'زُر الموقع الرسمي ←','WATCH EPISODE →':'شاهد الحلقة ←','Tap any episode cover to watch directly, or explore the full interactive archive and verified data sources on korafielout.pages.dev.':'اضغط على أي غلاف لمشاهدة الحلقة مباشرة، أو تصفّح الأرشيف التفاعلي الكامل والمصادر الموثّقة على korafielout.pages.dev.',
  'B. PHOTOGRAPHY':'ب. التصوير','Places, architecture, lighting, streets and everyday scenes. Tap any frame to view it full size.':'أماكن وعمارة وإضاءة وشوارع ومشاهد يومية. اضغط على أي صورة لعرضها بالحجم الكامل.',
  'C. CREATIVE UNIVERSE':'ج. العالم الإبداعي','Creative direction':'إخراج إبداعي','Visual storytelling':'سرد بصري','FOLLOW THE STORY ON INSTAGRAM':'تابع الحكاية على Instagram',
  'FINAL CHAPTER':'الفصل الأخير','What’s next?':'ماذا بعد؟','THE NEXT CHAPTER':'الفصل القادم','STARTS':'يبدأ','HERE.':'من هنا.',
