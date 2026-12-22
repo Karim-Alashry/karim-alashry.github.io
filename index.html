@@ -780,6 +780,11 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
 .rtl .sfx2,.rtl .sfx-pop{direction:ltr;unicode-bidi:isolate;font-family:var(--f-comic)!important}
 .rtl .stat:first-child b{direction:rtl}
 .rtl #hud .hud-tip{left:auto;right:0;font-family:var(--f-ar)!important;letter-spacing:0!important}
+@media (max-width:1023px){
+ footer{padding-bottom:92px}
+ #hud{display:none!important}
+ #buddy.min .b-restore{font-size:11px;padding:6px 10px}
+}
 
 </style>
 </head>
@@ -1512,7 +1517,8 @@ function updateBaUI(rawVal){
   var pts=Math.round(c.from-curVal);
   baDelta.textContent=ar?('-'+pts+' نقطة ('+Math.round(dropPct)+'% تحسن)'):('-'+pts+' PTS ('+Math.round(dropPct)+'% DROP)');
  }else{
-  baDelta.textContent=ar?('أسرع بنسبة '+dropPct.toFixed(1)+'%'):(dropPct.toFixed(1)+'% FASTER');
+  var pctRounded=(Math.round(dropPct*10)/10).toFixed(1);
+  baDelta.textContent=ar?('أسرع بنسبة '+pctRounded+'%'):(pctRounded+'% FASTER');
  }
 
  baJumpBefore.textContent=ar?'قبل':'BEFORE';
@@ -2342,6 +2348,7 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
   announceSection(true,voiceOn);
  });
 
+ if(window.innerWidth<1024){buddy.classList.add('min')}
  updateVoiceLabel();
  syncPosition(true);
  setTimeout(function(){
@@ -2359,8 +2366,10 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
 
 /* nav menu */
 var menuBtn=$('#menuBtn');
+function closeMobileMenu(){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open menu')}
 menuBtn.addEventListener('click',function(){var o=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o);menuBtn.setAttribute('aria-label',o?'Close menu':'Open menu')});
-navA.forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')})});
+links.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('a')){closeMobileMenu()}});
+window.addEventListener('resize',function(){if(window.innerWidth>=900){closeMobileMenu()}});
 
 /* ================= BILINGUAL UI ================= */
 var AR_UI={
@@ -2556,7 +2565,7 @@ Object.assign(AR_UI,{
  'Professional Experience':'الخبرة المهنية','Churn Cut at KANZ':'خفض فقد العملاء في KANZ','Agents Mentored':'موظفون تم تدريبهم',
  'KUWAIT':'الكويت','SAUDI ARABIA':'السعودية','UK':'المملكة المتحدة','EDUCATION':'التعليم','LANGUAGES.':'اللغات.',
  'Voice-over':'تعليق صوتي','Narration':'سرد','Storytelling':'حكي القصص','Creative audio production':'إنتاج صوتي إبداعي','Content creation':'صناعة المحتوى',
- 'ON AIR!':'على الهواء!','A. VOICE OVER & CONTENT CREATION':'أ. التعليق الصوتي وصناعة المحتوى','CREATOR · HOST · VOICE-OVER':'مؤسس ومقدم البرنامج · تعليق صوتي','Creator, writer, and voice-over host of Kora Fi El Out — an independent Arabic satirical football analytics show blending verified stats with comic-book storytelling.':'مؤسس وكاتب ومقدم برنامج كورة في الأوت — برنامج تحليل كورة عربي ساخر مستقل يجمع بين الأرقام الموثّقة والسرد القصصي بأسلوب الكوميكس.','2.5M+ VIEWS':'+2.5 مليون مشاهدة','13 EPISODES':'13 حلقة','5 PLATFORMS':'5 منصات','VISIT OFFICIAL HUB →':'زُر الموقع الرسمي ←','WATCH EPISODE →':'شاهد الحلقة ←','Tap any episode cover to watch directly, or explore the full interactive archive and verified data sources on korafielout.pages.dev.':'اضغط على أي غلاف لمشاهدة الحلقة مباشرة، أو تصفّح الأرشيف التفاعلي الكامل والمصادر الموثّقة على korafielout.pages.dev.',
+ 'ON AIR!':'على الهواء!','A. VOICE OVER & CONTENT CREATION':'أ. التعليق الصوتي وصناعة المحتوى','CREATOR · HOST · VOICE-OVER':'مؤسس ومقدم البرنامج · تعليق صوتي','Creator, writer, and voice-over host of Kora Fi El Out — an independent Arabic satirical football analytics show blending verified stats with comic-book storytelling.':'مؤسس وكاتب ومقدم برنامج كورة في الأوت — برنامج تحليل كورة عربي ساخر مستقل يجمع بين الأرقام الموثّقة والسرد القصصي بأسلوب الكوميكس.','2.5M+ VIEWS':'+2.5 مليون مشاهدة','718K+ VIEWS':'+718 ألف مشاهدة','280K+ VIEWS':'+280 ألف مشاهدة','TOP EPISODE':'حلقة مميزة','13 EPISODES':'13 حلقة','5 PLATFORMS':'5 منصات','VISIT OFFICIAL HUB →':'زُر الموقع الرسمي ←','WATCH EPISODE →':'شاهد الحلقة ←','Tap any episode cover to watch directly, or explore the full interactive archive and verified data sources on korafielout.pages.dev.':'اضغط على أي غلاف لمشاهدة الحلقة مباشرة، أو تصفّح الأرشيف التفاعلي الكامل والمصادر الموثّقة على korafielout.pages.dev.',
  'B. PHOTOGRAPHY':'ب. التصوير','Places, architecture, lighting, streets and everyday scenes. Tap any frame to view it full size.':'أماكن وعمارة وإضاءة وشوارع ومشاهد يومية. اضغط على أي صورة لعرضها بالحجم الكامل.',
  'C. CREATIVE UNIVERSE':'ج. العالم الإبداعي','Creative direction':'إخراج إبداعي','Visual storytelling':'سرد بصري','FOLLOW THE STORY ON INSTAGRAM':'تابع الحكاية على Instagram',
  'FINAL CHAPTER':'الفصل الأخير','What’s next?':'ماذا بعد؟','THE NEXT CHAPTER':'الفصل القادم','STARTS':'يبدأ','HERE.':'من هنا.',
@@ -2727,6 +2736,9 @@ function renderBrief(){
   '</div></div>'+
   '<div class="brief-sec"><div class="brief-sec-t">'+(ar?'الأدوات واللغات':'CORE STACK &amp; LANGUAGES')+'</div><div class="brief-pills accent">'+
    ['Zendesk','Avaya','DelightChat','WATI','Circle.so','CRM / SLA / CSAT / FCR','Generative AI',ar?'العربية (اللغة الأم)':'Arabic (Native)',ar?'الإنجليزية (B2)':'English (B2)'].map(function(s){return '<span>'+s+'</span>'}).join('')+
+  '</div></div>'+
+  '<div class="brief-sec"><div class="brief-sec-t">'+(ar?'صناعة المحتوى والسرد القصصي':'CONTENT &amp; STORYTELLING')+'</div><div class="brief-pills">'+
+   '<span><a href="https://korafielout.pages.dev/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">'+(ar?'مؤسس ومقدم برنامج كورة في الأوت (+2.5 مليون مشاهدة، 13 حلقة عبر 5 منصات) ←':'Creator &amp; Host of Kora Fi El Out (2.5M+ views, 13 episodes across 5 platforms) &rarr;')+'</a></span>'+
   '</div></div>'+
   '<div class="brief-acts">'+
    '<a class="btn primary" href="Karim_Alashry_CV.pdf" download="Karim_Alashry_CV.pdf" data-track-cv="brief_modal">'+(ar?'حمّل السيرة الذاتية (PDF)':'DOWNLOAD CV (PDF)')+'</a>'+
