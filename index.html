@@ -1617,7 +1617,8 @@ $('#skillGrid').innerHTML=['cs','ops','tools','ai'].map(function(c,i){
 
 /* ================= SKILL MAP: skill -> where it was used -> result =================
    Each link is [job index in XP, achievement index in that job], so the text always comes from the CV data.
-   'case' = playable case, 'cert' = OpenAI certificate, [job] alone = used there, no separate result listed. */
+   'case' = playable case, 'cert' = OpenAI certificate, [job] alone = used there, no separate result listed,
+   'co:NAME' = used at that company, without tying it to one role. */
 var SKILL_LINKS={
  'Customer Success Management':[[0,1]],'Customer Experience (CX)':[[1,0]],'Customer Lifecycle Management':[[0,2],[0,0]],
  'Customer Retention':[[0,0],[1,1]],'Churn Reduction':[[0,0],[1,1]],'Customer Engagement':[[0,4],[1,1]],
@@ -1627,7 +1628,7 @@ var SKILL_LINKS={
  'Ticket Management':[[2,4],[3,3]],'SLA Management':[[2,4]],'Support Team Leadership':[[1,3]],
  'Agent Coaching & Training':[[1,3],[4,1]],'Workflow Design & Optimization':[[2,2],[0,0]],
  'Performance Monitoring & KPI Reporting':[[1,3]],
- 'Zendesk':[[2,4],[3,3]],'Circle.so':[[0],'case'],
+ 'Zendesk':[[2,4],[3,3]],'Circle.so':[[0],'case'],'DelightChat':['co:TGC'],'WATI':['co:TGC'],
  'WhatsApp Business':[[3,0]],'Live Chat':[[3,0]],'Email Support':[[3,0]],'Instagram Support':[[3,0]],
  'Facebook Support':[[3,0]],'TikTok Support':[[3,0]],'Snapchat Support':[[3,0]],
  'Generative AI':['cert'],'Prompt Engineering':['cert'],'AI-Assisted Workflow':['cert']
@@ -1636,7 +1637,10 @@ var curSkill='';
 function tr(s){return currentLanguage==='ar'?(AR_UI[s]||s):s}
 function renderSkillMap(){
  var ar=currentLanguage==='ar',links=SKILL_LINKS[curSkill]||[],jobs={},box=$('#skillMap');
- links.forEach(function(l){if(l.length&&typeof l!=='string')jobs[l[0]]=true});
+ links.forEach(function(l){
+  if(typeof l!=='string')jobs[l[0]]=true;
+  else if(l.indexOf('co:')===0)XP.forEach(function(x,i){if(x.co===l.slice(3))jobs[i]=true});
+ });
  $$('#skillGrid .chip').forEach(function(c){
   var on=c.dataset.skill===curSkill;
   c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);
@@ -1651,6 +1655,7 @@ function renderSkillMap(){
   links.forEach(function(l){
    if(l==='case')h+='<li><a href="#rescue">'+(ar?'جرّب حالات حقيقية من شغلي في لعبة «أنقذ العميل» ←':'Try real cases from my work in Save the Customer →')+'</a></li>';
    else if(l==='cert')h+='<li><b>'+tr(CERTS[4][0])+'</b> '+CERTS[4][1]+' <button type="button" class="sm-cert">'+(ar?'عرض الشهادة':'VIEW CERTIFICATE')+'</button></li>';
+   else if(typeof l==='string')h+='<li><b>'+l.slice(3)+'</b> '+(ar?'منصة عملت عليها خلال فترة عملي في الشركة.':'A platform I worked with during my time at the company.')+'</li>';
    else h+='<li><b>'+XP[l[0]].tabCo+' / '+tr(XP[l[0]].short)+'</b> '+(l.length>1?tr(XP[l[0]].ach[l[1]]):(ar?'منصة عملت عليها في هذا الدور.':'A platform I worked with in this role.'))+'</li>';
   });
   if(!links.length)h+='<li>'+(ar?'ضمن أدواتي في السيرة الذاتية. ':'Part of the toolkit on my CV. ')+'<a href="#contact">'+(ar?'اسألني عنها ←':'Ask me about it →')+'</a></li>';
