@@ -32,7 +32,7 @@ then open http://localhost:8000
 
 ## Editing
 - **Text/data**: experience, skills, missions, videos, photos and certificates are arrays at the top of the `<script>` in `index.html` (`XP`, `CATS`, `MIS`, `VIDEOS`, `PHOTOS`, `CERTS`).
-- **Interactive parts**: `CASES` (Save the Customer, text as `[English, Arabic]`), `SKILL_LINKS` (which role and achievement each skill points to; positions follow `XP`) and `READERS` ("Who is reading?" routes and the WhatsApp message for each).
+- **Interactive parts**: `CASES` (Save the Customer, text as `[English, Arabic]`), `SKILL_LINKS` (which role and achievement each skill points to; positions follow `XP`) `STUDY` (KANZ case study), `CALC` (churn calculator defaults) and `READERS` ("Who is reading?" routes and the WhatsApp message for each).
 - **Music**: replace `assets/audio/karim-universe-soundtrack.mp3` (same name). If missing, the player shows UNAVAILABLE and nothing else breaks. Music never autoplays, is only downloaded when played, and pauses while a video plays.
 - **Videos**: edit the `VIDEOS` array. `u` is the YouTube Shorts link (the episode plays inside the page from it) and `p` is the cover image. The files in `previews/` are not used by the page.
 - **Photos**: replace `photo-0X.webp`; captions are archival (SHOT 01-05) only.

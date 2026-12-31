@@ -934,6 +934,37 @@ footer{padding-bottom:96px}
 }
 .promo{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:3px 11px;border:2px solid var(--green);color:#A7F3D0;font-size:13.5px;font-weight:700}.promo i{font-style:normal;font-size:10px}
 .rtl #buddy.stand .b-voice{font-size:10px;gap:2px}.rtl #buddy.stand .b-ctrls{padding:3px 2px;gap:0}
+/* churn calculator + case study */
+.calc{margin-bottom:28px;padding:20px 22px;background:linear-gradient(155deg,#123044,#0d0f22);scroll-margin-top:calc(var(--nav-h) + 10px)}
+.calc h3,.study h3{font:800 clamp(20px,2.4vw,28px)/1.15 var(--f-head)}
+.ck{font:400 17px/1.3 var(--f-comic);letter-spacing:.1em;color:var(--amber);margin-bottom:6px}
+.calc-g{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+.calc-in{display:grid;gap:16px;align-content:start}.calc-row{display:grid;grid-template-columns:1fr 1.25fr;gap:14px}
+.calc label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:700;margin-bottom:7px}
+.calc label output{color:var(--amber)}
+.calc input[type=number],.calc select{width:100%;min-width:0;height:46px;padding:0 12px;border:2px solid var(--off);border-radius:0;background:var(--black);color:var(--off);font:700 17px var(--f-body)}
+.calc .money{display:flex}.calc .money select{width:86px;flex:none;border-inline-start:0;font-size:15px;padding:0 6px}
+.calc-out{padding:16px 18px;border:3px solid var(--off);background:rgba(9,9,17,.7)}
+.calc-big{font:800 clamp(27px,3.6vw,42px)/1.1 var(--f-head);color:var(--green);margin:4px 0 14px;overflow-wrap:anywhere}
+.calc-bar{font-size:14px;font-weight:700;margin-bottom:12px}.calc-bar span{display:flex;justify-content:space-between;gap:10px}
+.calc-bar i{display:block;height:16px;margin-top:5px;border:2px solid var(--off);background:var(--black)}
+.calc-bar em{display:block;height:100%;background:var(--pink);transition:width .25s}.calc-bar.to em{background:var(--green)}
+.calc-out .btn{margin-top:6px;font-size:18px;padding:11px 20px}
+.calc-n{margin-top:16px;font-size:13px;color:var(--muted)}
+.study{margin-top:30px;padding:22px;background:linear-gradient(155deg,#2a1748,#0d0f22);scroll-margin-top:calc(var(--nav-h) + 10px)}
+.st-g{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0;padding:0}
+.st-g li{padding:14px 16px;background:var(--off);color:var(--black);border:3px solid var(--black);box-shadow:5px 5px 0 var(--c);font-size:15px;line-height:1.5}
+.st-g b{display:block;font:400 19px/1.2 var(--f-comic);letter-spacing:.07em;color:var(--crimson);margin-bottom:6px}
+.st-try{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center;padding:16px 18px;border:3px solid var(--off);background:rgba(9,9,17,.7)}
+.st-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.st-btns button{padding:9px 14px;min-height:44px;border:2px solid var(--off);font-weight:700;font-size:14.5px;transition:.15s}
+.st-btns button:hover{border-color:var(--cyan)}.st-btns [aria-pressed=true]{background:var(--amber);color:var(--black);border-color:var(--black);box-shadow:3px 3px 0 var(--pink)}
+.st-path{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.st-tag{min-width:150px;padding:14px 18px;text-align:center;border:3px solid var(--black);background:var(--pink);color:var(--black);box-shadow:5px 5px 0 var(--black);transform:rotate(-3deg)}
+.st-tag.ok{background:var(--green);transform:rotate(2deg)}.st-tag small{display:block;font-weight:700;font-size:13px}.st-tag b{font:800 32px/1.2 var(--f-head)}
+@media (max-width:1100px){.st-g{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.calc,.study{padding:16px}.calc-g{grid-template-columns:1fr;gap:18px}}
+@media (max-width:560px){.st-g,.st-try{grid-template-columns:1fr}.st-g{gap:12px}.st-tag{justify-self:center}}
 </style>
 </head>
 <body>
@@ -1144,8 +1175,14 @@ footer{padding-bottom:96px}
       </div>
     </div>
 
+    <!-- Churn calculator -->
+    <div class="panel calc" id="calc" data-own-lang data-clarity-mask="true"></div>
+
     <div class="mi-grid" id="missionsGrid"></div>
     <p class="mi-note">These are career achievements from my roles at KANZ and TGC, not independent client projects.</p>
+
+    <!-- Case study: KANZ checkout currency -->
+    <article class="panel study" id="study" data-own-lang></article>
     <a class="cliff rv" href="#rescue" style="--d:.12">
       <span class="cl-tag">YOUR TURN</span>
       <span class="cl-txt">You have seen the numbers. Now try three real customer cases yourself.</span>
@@ -1401,7 +1438,7 @@ function trackEvent(name,params){
  try{
   var p=Object.assign({language:currentLanguage},params||{});
   if(typeof window.gtag==='function'){window.gtag('event',name,p)}
-  if(typeof window.clarity==='function'){window.clarity('event',name)}
+  if(typeof window.clarity==='function'){window.clarity('event',params&&params.channel?name+'_'+params.channel:name)}
  }catch(e){}
 }
 
@@ -2923,7 +2960,7 @@ function setLanguage(l,fromUser){
  renderJob(curJob,false);
  updateMissionCounter();
  updateBaUI(baRange.value);
- renderSkillMap();renderGame();renderReader();
+ renderSkillMap();renderGame();renderCalc();renderStudy();renderReader();
  if(typeof renderBrief==='function')renderBrief();
  translateStatic();
  if(typeof ui==='function')ui();
@@ -3129,6 +3166,68 @@ $('#game').addEventListener('click',function(e){
  }
  else if(b.dataset.exit!==undefined){G.c=-1;renderGame('.g-case')}
 });
+
+/* ================= CHURN CALCULATOR: fixed customer base, no new sign-ups, monthly churn ================= */
+var CALC={n:1000,p:20,cur:'USD',a:8,b:5,used:false};
+function num(v){return Math.round(v).toLocaleString('en-US')}
+function calcRun(){
+ var rev=function(c){var s=0;for(var m=0;m<12;m++)s+=Math.pow(1-c/100,m);return CALC.n*CALC.p*s},left=function(c){return CALC.n*Math.pow(1-c/100,12)};
+ return {gain:rev(CALC.b)-rev(CALC.a),la:left(CALC.a),lb:left(CALC.b)};
+}
+function calcUpdate(){
+ var x=calcRun(),box=$('#calc'),money='<bdi dir="ltr">'+CALC.cur+' '+num(x.gain)+'</bdi>',pc=function(v){return CALC.n?v/CALC.n*100:0};
+ $('#cGain').innerHTML=money;
+ [['A','a',x.la],['B','b',x.lb]].forEach(function(q){
+  $('#cOut'+q[0]).textContent=CALC[q[1]]+'%';$('#cLeft'+q[0]).textContent=num(q[2]);$('#cBar'+q[0]).style.width=pc(q[2])+'%';
+  var s=$('#c'+q[0]);s.value=CALC[q[1]];s.style.setProperty('--pct',(CALC[q[1]]-.5)/29.5*100+'%');
+ });
+ $('.btn',box).href=waLink(gl(['Hi Karim, I tried the churn calculator on your site: '+num(CALC.n)+' customers, '+CALC.a+'% monthly churn, and I would like to reach '+CALC.b+'%. Can we talk?','أهلاً كريم، جرّبت حاسبة الإلغاء على موقعك: '+num(CALC.n)+' عميل، نسبة الإلغاء '+CALC.a+'% شهرياً، وحابب أوصل لـ '+CALC.b+'%. ممكن نتكلم؟']));
+}
+function renderCalc(){
+ var bar=function(k,cls,l){return '<div class="calc-bar '+cls+'"><span>'+l+'<b id="cLeft'+k+'"></b></span><i><em id="cBar'+k+'"></em></i></div>'};
+ var slide=function(k,key,l){return '<div><label for="c'+k+'">'+l+'<output id="cOut'+k+'" for="c'+k+'" dir="ltr"></output></label><input class="ba-range" id="c'+k+'" data-c="'+key+'" type="range" min="0.5" max="30" step="0.5"></div>'};
+ $('#calc').innerHTML='<p class="ck">'+gl(['CHURN CALCULATOR','حاسبة إلغاء الاشتراكات'])+'</p><h3>'+gl(['What is churn costing you?','الإلغاء بيكلّفك كام؟'])+'</h3><div class="calc-g"><div class="calc-in"><div class="calc-row">'+
+  '<div><label for="cN">'+gl(['Customers','عدد العملاء'])+'</label><input id="cN" data-c="n" type="number" inputmode="numeric" min="1" max="10000000" dir="ltr" value="'+CALC.n+'"></div>'+
+  '<div><label for="cP">'+gl(['Monthly price','الاشتراك الشهري'])+'</label><div class="money"><input id="cP" data-c="p" type="number" inputmode="decimal" min="0" max="1000000" dir="ltr" value="'+CALC.p+'"><select id="cCur" aria-label="'+gl(['Currency','العملة'])+'">'+['USD','GBP','SAR','AED','KWD','EGP'].map(function(c){return '<option'+(c===CALC.cur?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div></div></div>'+
+  slide('A','a',gl(['Monthly churn today','نسبة الإلغاء الشهرية دلوقتي']))+slide('B','b',gl(['Monthly churn you want','نسبة الإلغاء اللي عايز توصلها']))+'</div>'+
+  '<div class="calc-out"><p>'+gl(['Extra revenue kept over 12 months','إيراد إضافي هتحافظ عليه في 12 شهر'])+'</p><div class="calc-big" id="cGain"></div>'+bar('A','',gl(['Still with you after a year, as things are','العملاء الباقيين بعد سنة، بالوضع الحالي']))+bar('B','to',gl(['Still with you after a year, at your target','العملاء الباقيين بعد سنة، لو وصلت لهدفك']))+
+  '<a class="btn primary" target="_blank" rel="noopener noreferrer">'+gl(['TALK ABOUT MY CHURN','نتكلم عن أرقامي'])+'</a></div></div><p class="calc-n">'+gl(['A simple estimate, not a promise: it follows your current customers for a year and leaves out new sign-ups. Your numbers stay in your browser unless you send them to me.','تقدير مبسّط مش وعد: بيتابع عملاءك الحاليين لمدة سنة من غير حساب المشتركين الجداد. أرقامك بتفضل في متصفحك إلا لو بعتّهالي بنفسك.'])+'</p>';
+ calcUpdate();
+}
+$('#calc').addEventListener('input',function(e){
+ var k=e.target.dataset.c;
+ if(e.target.id==='cCur')CALC.cur=e.target.value;
+ else if(k){var v=parseFloat(e.target.value);v=isFinite(v)?v:0;CALC[k]=k==='n'?clamp(Math.round(v),0,1e7):k==='p'?clamp(v,0,1e6):v;if(CALC.b>CALC.a)CALC.b=CALC.a}
+ calcUpdate();
+ if(!CALC.used){CALC.used=true;trackEvent('calculator_use')}
+});
+
+/* ================= CASE STUDY: KANZ checkout currency ================= */
+var STUDY=[
+ ['var(--pink)',['THE PROBLEM','المشكلة'],['Customers in Egypt saw the subscription price in US dollars, even though paying in Egyptian pounds was available.','عملاء المنصة داخل مصر كان بيظهر لهم سعر الاشتراك بالدولار، رغم توفر الدفع بالجنيه المصري.']],
+ ['var(--cyan)',['THE TEST','التجربة'],['I opened a test account and tried every login and payment path. The pound price only appeared if the account was created and the country set before paying. The usual path let people pay first.','عملت حساب تجريبي وجرّبت كل طرق الدخول والدفع. السعر بالجنيه بيظهر بس لو العميل أنشأ الحساب وحدد دولته قبل الدفع، والمسار المعتاد كان بيسمح بالدفع الأول.']],
+ ['var(--amber)',['THE QUICK FIX','الحل المؤقت'],['I guided customers to create the account and set their country before paying, so they could subscribe in pounds.','وجّهت العملاء ينشئوا الحساب ويحددوا دولة الإقامة قبل خطوة الدفع، عشان يكملوا اشتراكهم بالجنيه.']],
+ ['var(--green)',['THE REAL FIX','الحل النهائي'],['I reported the cause to the engineering team, and they fixed it at the root.','بلّغت فريق المهندسين بالسبب، وحلّوا المشكلة جذرياً من جهتهم.']]
+];
+var studyPath='';
+function renderStudy(){
+ var ok=studyPath==='country',ar=currentLanguage==='ar'?' ← ':' → ';
+ $('#study').innerHTML='<p class="ck">'+gl(['CASE STUDY','دراسة حالة'])+' &middot; <bdi>KANZ</bdi></p><h3>'+gl(['The price was in the wrong currency','السعر كان ظاهر بالعملة الغلط'])+'</h3><ol class="st-g">'+STUDY.map(function(s){return '<li style="--c:'+s[0]+'"><b>'+gl(s[1])+'</b>'+gl(s[2])+'</li>'}).join('')+'</ol>'+
+  '<div class="st-try"><div><strong>'+gl(['Try it yourself: what does a customer in Egypt do first?','جرّب بنفسك: العميل في مصر يعمل إيه الأول؟'])+'</strong><div class="st-btns"><button type="button" data-path="pay" aria-pressed="'+(studyPath==='pay')+'">'+gl(['Pay straight away','يدفع على طول'])+'</button><button type="button" data-path="country" aria-pressed="'+ok+'">'+gl(['Create account and set country','ينشئ الحساب ويحدد دولته'])+'</button></div>'+
+  '<p class="st-path" role="status">'+(studyPath?(ok?gl(['Account','الحساب'])+ar+gl(['Country: Egypt','الدولة: مصر'])+ar+gl(['Pay in pounds','الدفع بالجنيه']):gl(['Pay first','الدفع الأول'])+ar+gl(['Country unknown','الدولة مش معروفة'])+ar+gl(['Price in dollars','السعر بالدولار'])):gl(['A simplified picture of the checkout before the fix.','صورة مبسّطة لخطوات الدفع قبل الإصلاح.']))+'</p></div>'+
+  '<div class="st-tag'+(ok?' ok':'')+'"><small>'+gl(['CURRENCY SHOWN','العملة الظاهرة'])+'</small><b dir="ltr">'+(studyPath?(ok?'EGP':'USD'):'?')+'</b></div></div>';
+}
+$('#study').addEventListener('click',function(e){
+ var b=e.target.closest('[data-path]');if(!b)return;
+ studyPath=b.dataset.path;renderStudy();$('#study [data-path="'+studyPath+'"]').focus({preventScroll:true});
+ if(window.playComicSfx)window.playComicSfx(studyPath==='country'?'unlock':'tab');trackEvent('case_study_try');
+});
+
+/* which parts visitors actually reach (each counted once per visit) */
+if('IntersectionObserver' in window){
+ var seenIO=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){seenIO.unobserve(x.target);trackEvent('view_'+x.target.id)}})},{rootMargin:'-45% 0px -45% 0px'});
+ $$('.pg[id],#calc,#study').forEach(function(s){seenIO.observe(s)});
+}
 
 /* ================= READER PICKER: a suggested route through the story ================= */
 var STOPS={missions:['The results','النتائج'],journey:['The career journey','الرحلة المهنية'],certifications:['Certificates','الشهادات'],contact:['Get in touch','التواصل'],rescue:['Save the Customer','أنقذ العميل'],superpowers:['Skill map','خريطة المهارات'],creative:['Behind the mic','خلف الميكروفون'],lens:['Photography','التصوير'],universe:['Creative universe','العالم الإبداعي']};
