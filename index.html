@@ -24,12 +24,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Karim Alashry | The Story Behind the Character">
 <meta property="og:description" content="An interactive graphic novel about a Customer Experience & Customer Success professional and creative storyteller.">
-<meta property="og:image" content="https://karim-alashry.github.io/assets/images/scene-command.webp">
+<meta property="og:image" content="https://karim-alashry.github.io/assets/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://karim-alashry.github.io/assets/images/scene-command.webp">
+<meta name="twitter:image" content="https://karim-alashry.github.io/assets/images/og-cover.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317142B'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial Black,sans-serif' font-weight='900' text-anchor='middle' fill='%23FF3D91'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="assets/images/karim-comic-portrait.webp">
-<link rel="preload" as="image" href="assets/images/buddy-idle.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@600;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -59,7 +60,7 @@ main{overflow-x:clip}
 .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* Grid overflow safety */
-.cover-grid > *,.job-grid > *,.edu-grid > *,.ct-grid > *,.cr-grid > *,.mi-grid > *,.certs > *,.stats > *,.next-choices > *{min-width:0}
+.cover-grid > *,.job-grid > *,.edu-grid > *,.ct-grid > *,.cr-grid > *,.mi-grid > *,.certs > *,.stats > *{min-width:0}
 
 /* ---------- Nav ---------- */
 nav.top{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:300;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(20px,calc((100vw - var(--maxw))/2));background:rgba(12,10,26,.82);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
@@ -468,19 +469,6 @@ a.c-item:hover{border-color:var(--pink);transform:translate(6px,-2px);background
 .c-item span{font-weight:700;word-break:break-word}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
 
-.end{text-align:center;min-height:76svh}
-.end .tbc{font-family:var(--f-comic);font-size:clamp(46px,10.5vw,148px);line-height:.95;letter-spacing:.04em;color:var(--amber);-webkit-text-stroke:4px var(--black);paint-order:stroke fill;text-shadow:8px 8px 0 var(--pink),14px 14px 0 rgba(0,0,0,.4)}
-.end .line{font-family:var(--f-head);font-weight:800;text-transform:uppercase;font-size:clamp(18px,2.4vw,26px);margin:16px 0 26px}
-.end .mini{width:130px;margin:0 auto 18px;aspect-ratio:600/941;border:4px solid var(--off);box-shadow:6px 6px 0 var(--pink);overflow:hidden;transform:rotate(-3deg)}
-.end .mini img{width:100%;height:100%;object-fit:cover}
-.next-choices{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:780px;margin:0 auto 28px;text-align:left}
-.nchoice{padding:22px;background:linear-gradient(155deg,#241b47,#120f24);display:flex;flex-direction:column;gap:10px}
-.nchoice .nc-k{font-family:var(--f-comic);letter-spacing:.16em;font-size:15px;color:var(--cyan)}
-.nchoice:nth-child(2) .nc-k{color:var(--amber)}
-.nchoice h3{font-size:clamp(20px,2.2vw,25px);text-transform:uppercase}
-.nchoice p{font-size:14.5px;color:var(--muted)}
-.nchoice .nc-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
-.nchoice .btn{font-size:16px;padding:10px 16px;min-height:42px}
 footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13.5px;background:var(--black);border-top:1px solid var(--line)}
 
 /* ---------- Compact beat-reactive comic music control ---------- */
@@ -589,7 +577,7 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
   #hud{display:none}
   .pg{padding:calc(var(--nav-h) + 28px) 18px 54px}
   .cover{align-items:flex-start;padding:calc(var(--nav-h) + 22px) 18px 118px}
-  .cover-grid,.cr-grid,.ct-grid,.edu-grid,.next-choices{grid-template-columns:1fr;gap:22px}
+  .cover-grid,.cr-grid,.ct-grid,.edu-grid{grid-template-columns:1fr;gap:22px}
   .cover-stage{order:-1;width:min(46vw,210px);margin-top:4px}
   .rays{right:-60%}
 
@@ -699,7 +687,6 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
   .pgno{right:8px;bottom:-32px;font-size:13px}
   .panel,.mi-face{border-width:3px;box-shadow:5px 5px 0 var(--black)}
   #mic{margin-top:32px;padding-top:26px}
-  .end .tbc{font-size:clamp(38px,12vw,64px);-webkit-text-stroke:3px var(--black)}
 }
 @media (max-width:390px){
   .logo span{display:none}
@@ -724,7 +711,7 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
 .lang-toggle span.active{color:var(--cyan)}
 .rtl,.rtl *{letter-spacing:0!important;font-family:var(--f-ar)!important}
 .rtl h1,.rtl h2,.rtl h3,.rtl h4,.rtl button,.rtl .scene,.rtl .nar,.rtl .cl-tag,.rtl .cl-txt,.rtl .cl-go,.rtl .lab-s,.rtl #hud,.rtl .bub,.rtl .b-tag,.rtl .b-msg,.rtl .issue,.rtl .mast-t,.rtl .ribbon,.rtl .btn,.rtl .j-tab,.rtl .j-arrow,.rtl .mi,.rtl .mi-counter,.rtl .ba-title,.rtl .ba-tab,.rtl .ba-badge,.rtl .ba-lbl,.rtl .ba-hint,.rtl .cert-btn,.rtl .vc .top,.rtl .vlink,.rtl .vbadge,.rtl .shot .cap,.rtl .u .lab,.rtl .handle,.rtl .tbc,.rtl .nc-k{font-family:var(--f-ar)!important;letter-spacing:0!important}
-.rtl .links a,.rtl .sub,.rtl .prof,.rtl .resp,.rtl .ach,.rtl .mi p,.rtl .mi-back .car div,.rtl .degree p,.rtl .cert p,.rtl .note-sm,.rtl .c-item,.rtl .nchoice p{letter-spacing:0!important}
+.rtl .links a,.rtl .sub,.rtl .prof,.rtl .resp,.rtl .ach,.rtl .mi p,.rtl .mi-back .car div,.rtl .degree p,.rtl .cert p,.rtl .note-sm,.rtl .c-item{letter-spacing:0!important}
 .rtl .job-grid ul.ach li{padding-left:0;padding-right:20px}
 .rtl .job-grid ul.ach li::before{left:auto;right:0}
 .rtl .u-word span{padding-left:0;padding-right:16px;border-left:0;border-right:6px solid var(--pink)}
@@ -744,7 +731,7 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
 .rtl .brief-top{padding-right:0;padding-left:46px}
 @media(max-width:520px){.brief-nav-btn .brief-long{display:none}}
 @media(min-width:521px){.brief-nav-btn .brief-short{display:none}}
-.rtl .stat,.rtl .job-grid .info,.rtl .degree,.rtl .langs,.rtl .cert,.rtl .mi-back,.rtl .nchoice{text-align:right}
+.rtl .stat,.rtl .job-grid .info,.rtl .degree,.rtl .langs,.rtl .cert,.rtl .mi-back{text-align:right}
 .rtl .cert h4{padding-right:0;padding-left:52px}
 .rtl .cert .seal{right:auto;left:18px}
 .rtl .mi-front .stamp{right:auto;left:12px}
@@ -754,7 +741,6 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
 .rtl .cover h1 .ln{padding-right:0;padding-left:14px}
 .rtl .links a::after{transform-origin:right}
 .rtl .c-item:hover{transform:translate(-6px,-2px)}
-.rtl .end .next-choices{text-align:right}
 .rtl .stat b,.rtl .ba-num,.rtl .mi-front .num,.rtl .handle,.rtl .c-item span,.rtl .qbtn,.rtl .meta b{direction:ltr;unicode-bidi:isolate;text-align:inherit}
 @media(max-width:900px){.nav-tools{gap:6px}.lang-toggle{padding:6px 7px;font-size:11px}}
 @media(max-width:420px){.logo{font-size:12px;gap:6px}.logo i{width:26px;height:26px}.nav-tools{gap:4px}.lang-toggle{font-size:10px;padding:5px 6px}.menu-btn{width:38px;height:40px}}
@@ -786,6 +772,94 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
  #buddy.min .b-restore{font-size:11px;padding:6px 10px}
 }
 
+/* ================= PHASE 1: badge / margin companion, bottom bar, carousels ================= */
+.stat b{white-space:nowrap}.stat:nth-child(2) b{font-size:clamp(18px,2vw,25px)}
+.chip.on{background:var(--c);color:var(--black);box-shadow:3px 3px 0 var(--black);transform:translateY(-3px) rotate(-1.5deg)!important}
+.vm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:3}
+.outro{margin-top:56px;text-align:center}
+.outro .tbc{font-family:var(--f-comic);font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:.04em;color:var(--amber);-webkit-text-stroke:4px var(--black);paint-order:stroke fill;text-shadow:6px 6px 0 var(--pink);margin-bottom:22px}
+.rtl .outro .tbc{line-height:1.35;letter-spacing:0;-webkit-text-stroke:0;text-shadow:4px 4px 0 var(--crimson)}
+.rtl .degree .yr{right:auto;left:20px}
+.rtl .ba-orig,.rtl .ba-delta{direction:rtl}
+.car-nav,#dock{display:none}
+footer{padding-bottom:96px}
+
+#buddy{left:auto;right:16px;transform:none;transition:none}
+#buddy.stand{right:var(--bx);bottom:84px;width:var(--bw)}
+#buddy.stand .b-avatar{width:100%;height:calc(var(--bw)*1.36)}
+#buddy.stand .b-img{height:100%;max-width:100%}
+#buddy.stand .b-bub{left:auto;right:0;transform-origin:85% 100%;transform:translateY(10px) scale(.88)}
+#buddy.stand.show-bub .b-bub{transform:none}
+#buddy.stand .b-bub::after{left:auto;right:calc(var(--bw)/2 - 9px);transform:none}
+#buddy.stand .b-bub::before{left:auto;right:calc(var(--bw)/2 - 12px);transform:none}
+#buddy.stand .b-voice{font-size:11.5px;letter-spacing:.06em;padding:2px 3px;white-space:nowrap}
+
+#buddy.badge,#buddy.min{left:auto;right:calc(var(--pw,140px) + 32px);bottom:max(16px,env(safe-area-inset-bottom));width:auto}
+#buddy.badge .b-char-box{flex-direction:row-reverse;gap:6px}
+#buddy.badge .b-avatar{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2.5px solid var(--off);background:var(--violet);box-shadow:3px 3px 0 var(--pink);align-items:flex-start}
+#buddy.badge .b-img{height:170px;width:auto;max-width:none;filter:none;margin-top:2px}
+#buddy.badge .b-ctrls{opacity:0;visibility:hidden;margin:0;transition:opacity .15s}
+#buddy.badge:hover .b-ctrls,#buddy.badge:focus-within .b-ctrls,#buddy.badge.voice-on .b-ctrls{opacity:1;visibility:visible}
+#buddy.badge .b-char-box{pointer-events:none}#buddy.badge .b-avatar,#buddy.badge .b-ctrls{pointer-events:auto}
+#buddy.badge .b-bub{left:auto;right:0;transform-origin:92% 100%;transform:translateY(10px) scale(.88)}
+#buddy.badge.show-bub .b-bub{transform:none}
+#buddy.badge .b-bub::after{left:auto;right:17px;transform:none}
+#buddy.badge .b-bub::before{left:auto;right:14px;transform:none}
+#buddy.min{right:calc(var(--pw,140px) + 32px)!important;bottom:max(18px,env(safe-area-inset-bottom))}
+#buddy.min .b-restore{display:block;width:46px;height:46px;padding:0;border-radius:50%;border:2.5px solid var(--amber);background:var(--violet) url(assets/images/buddy-idle.webp) 50% 2px/100px auto no-repeat;box-shadow:3px 3px 0 var(--pink)}
+
+/* Arabic: the text column is on the right, so the badge sits beside the page indicator instead */
+@media (min-width:1024px){
+  .rtl #buddy.badge,.rtl #buddy.min{left:266px;right:auto!important}
+  .rtl #buddy.badge .b-char-box{flex-direction:row}
+  .rtl #buddy.badge .b-bub{left:0;right:auto;transform-origin:8% 100%}
+  .rtl #buddy.badge .b-bub::after{left:17px;right:auto}
+  .rtl #buddy.badge .b-bub::before{left:14px;right:auto}
+}
+
+@media (max-width:1023px){
+  :root{--dock-h:calc(72px + env(safe-area-inset-bottom))}
+  #dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:280;height:var(--dock-h);padding-bottom:env(safe-area-inset-bottom);background:rgba(12,10,26,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:2px solid var(--off)}
+  .dk-top{display:flex;justify-content:space-between;padding:3px 14px 2px;font:400 12px/1.2 var(--f-comic);letter-spacing:.1em;color:var(--amber)}
+  .dk-top #dkPage{color:var(--off);direction:ltr}
+  .dk-bar{height:3px;background:rgba(243,240,245,.16)}.dk-bar i{display:block;height:100%;background:var(--pink);transition:width .3s}
+  .dk-items{display:grid;grid-template-columns:repeat(5,1fr);height:48px}
+  .dk-items a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:700;line-height:1.1}
+  .dk-items svg{width:20px;height:20px}
+  .dk-items a.active{color:var(--cyan)}
+  #player{right:max(12px,env(safe-area-inset-right));bottom:calc(var(--dock-h) + 12px)}
+  #player .music-main{min-width:46px;width:46px;height:46px;padding:0;box-shadow:3px 3px 0 var(--pink)}
+  #player .music-main{gap:4px}
+  #player .music-main::before{content:"\266A";font:700 20px/1 var(--f-body);color:var(--amber)}
+  #player .eq-bars{height:18px;gap:2px}#player .eq-bars i{width:3px}
+  #player.on .music-main::before{color:var(--cyan)}
+  #player .music-status,#player .music-more,#player .music-pop{display:none}
+  #buddy,#buddy.stand{left:max(10px,env(safe-area-inset-left));right:auto;bottom:calc(var(--dock-h) + 10px);width:auto;align-items:flex-start}
+  #buddy.min{left:max(12px,env(safe-area-inset-left))!important;right:auto!important;bottom:calc(var(--dock-h) + 12px)}
+  footer{padding-bottom:calc(var(--dock-h) + 74px)}
+}
+@media (max-width:900px){
+  .pg:not(.full){padding-top:44px;scroll-margin-top:calc(var(--nav-h) - 20px)}
+  .car-track{display:flex;align-items:stretch;gap:14px;max-width:none;margin-inline:-18px;padding:2px 18px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .car-track::-webkit-scrollbar{display:none}
+  .car-track > *{flex:0 0 min(84%,340px);scroll-snap-align:start}
+  .car-nav{display:flex;justify-content:center;gap:2px;margin-top:2px}
+  .car-nav button{width:28px;height:32px;display:grid;place-items:center}
+  .car-nav i{width:10px;height:10px;border:2px solid var(--off);transition:.2s}
+  .car-nav .on i{background:var(--pink);border-color:var(--pink);transform:rotate(45deg) scale(1.15)}
+  .car-track .shot:nth-child(n){flex-basis:min(74%,320px);aspect-ratio:3/4}
+  .uni{gap:12px}
+  .u.t1,.u.t2,.u.t3,.u.t4{grid-column:span 1;min-height:0;aspect-ratio:4/3;width:auto;align-self:stretch}
+  .u.t3 img,.u.t4 img{object-fit:cover}
+  .u .lab{font-size:14px;margin:8px;padding:2px 8px}
+  .u-word{gap:6px}.u-word span{font-size:19px}
+  .outro{margin-top:40px}
+}
+@media (max-width:720px){
+  .pg:not(.full){padding-top:40px;padding-bottom:44px}
+  .car-track{margin-inline:-15px;padding-inline:15px;scroll-padding-inline:15px}
+  .outro .tbc{-webkit-text-stroke-width:3px}
+}
 </style>
 </head>
 <body>
@@ -812,9 +886,21 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
 <div id="hud" role="navigation" aria-label="Chapter progress and quick jump">
   <div class="hud-tip" id="hudTip" aria-hidden="true"></div>
   <div class="h1" id="hudChap">THE COVER</div>
-  <div class="h2" id="hudPage">PAGE 01 / 11</div>
+  <div class="h2" id="hudPage">PAGE 01 / 10</div>
   <div class="ticks" id="hudTicks"></div>
 </div>
+
+<nav id="dock" aria-label="Quick chapters">
+  <div class="dk-top" aria-hidden="true"><span id="dkChap">THE COVER</span><span id="dkPage">01 / 10</span></div>
+  <div class="dk-bar" aria-hidden="true"><i id="dkFill"></i></div>
+  <div class="dk-items">
+    <a href="#home" data-s="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a>
+    <a href="#journey" data-s="journey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-2h5v17H7a3 3 0 0 0-3 1zM20 5a3 3 0 0 0-3-2h-5v17h5a3 3 0 0 1 3 1z"/></svg><span>Journey</span></a>
+    <a href="#missions" data-s="missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Missions</span></a>
+    <a href="#creative" data-s="creative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Creative</span></a>
+    <a href="#contact" data-s="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.300 7.500L3 21l1.900-5.700A8.400 8.400 0 1 1 21 11.500z"/></svg><span>Contact</span></a>
+  </div>
+</nav>
 
 <main id="book">
 
@@ -902,7 +988,7 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
         <div class="nar rv" style="--d:0">CHAPTER 02</div>
         <h2 class="big-title hl" id="h-skills" style="margin-top:14px">THE SKILLS BEHIND<br>THE <em>RESULTS.</em></h2>
       </div>
-      <p class="sub rv" style="--d:.1;margin:0">Every ability comes straight from my CV. Hover a skill to power it up.</p>
+      <p class="sub rv" style="--d:.1;margin:0">Every ability comes straight from my CV. Hover or tap a skill to power it up.</p>
     </div>
     <div class="skill-grid" id="skillGrid"></div>
     <a class="cliff rv" href="#missions" style="--d:.12">
@@ -1038,7 +1124,7 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
         <img class="a" src="assets/images/crop-voice.webp" alt="Comic panel of Karim wearing headphones in front of a studio microphone and pop filter" width="538" height="332" data-par=".05">
         <div class="tint" style="background:#c026d3"></div><div class="vignette"></div><div class="dots"></div>
         <span class="scene">BEHIND THE MIC</span>
-        <div class="bub r" style="right:14px;top:18px;bottom:auto;--d:.25">&ldquo;Every story creates a different version of you.&rdquo;</div>
+        <div class="bub r" style="right:14px;top:46px;bottom:auto;--d:.25">&ldquo;Every story creates a different version of you.&rdquo;</div>
         <span class="sfx2" style="right:14px;bottom:-2px;--d:.4;--r:-6deg;font-size:clamp(30px,4.5vw,56px)">ON AIR!</span>
       </div>
     </div>
@@ -1065,7 +1151,7 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
       </div>
 
       <div class="vids" id="vids"></div>
-      <p class="note-sm">Tap any episode cover to watch directly, or explore the full interactive archive and verified data sources on korafielout.pages.dev.</p>
+      <p class="note-sm">Tap any episode cover to watch it right here, or explore the full interactive archive and verified data sources on korafielout.pages.dev.</p>
     </div>
     <span class="pgno" aria-hidden="true"></span>
   </div>
@@ -1124,7 +1210,7 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
       <div>
         <div class="nar rv" style="--d:0">FINAL CHAPTER</div>
         <h2 class="big-title sm hl" id="h-contact" style="margin-top:14px">THE NEXT CHAPTER<br>STARTS <em>HERE.</em></h2>
-        <p class="sub rv" style="--d:.1">Let&rsquo;s create what&rsquo;s next.</p>
+        <p class="sub rv" style="--d:.1">Hiring for a remote Customer Success, CX, or Support Leadership role? Reach out directly.</p>
         <ul class="contact-list rv" style="--d:.14">
           <li><a class="c-item" href="mailto:Karimhatemalashry@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><small>Email</small><span>Karimhatemalashry@gmail.com</span></div></a></li>
           <li><a class="c-item wa" href="https://wa.me/201050956809" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><div><small>WhatsApp</small><span>+20 105 095 6809 (Chat Directly)</span></div></a></li>
@@ -1137,40 +1223,14 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
         </div>
       </div>
     </div>
+    <div class="outro">
+      <p class="tbc hl">TO BE<br>CONTINUED...</p>
+      <a class="btn ghost rv" href="#home">&uarr; BACK TO THE COVER</a>
+    </div>
     <span class="pgno" aria-hidden="true"></span>
   </div>
 </section>
 
-<!-- PAGE 11: TO BE CONTINUED - CHOOSE THE NEXT CHAPTER -->
-<section class="pg end" id="end" data-nav="contact" data-scene="#090911" data-chap="THE END (FOR NOW)" aria-label="To be continued">
-  <div class="sheet" style="text-align:center">
-    <div class="mini rv"><img src="assets/images/karim-comic-portrait.webp" alt="Comic portrait of Karim Alashry giving a thumbs up" loading="lazy" width="600" height="941"></div>
-    <p class="tbc hl">TO BE<br>CONTINUED...</p>
-    <p class="line rv" style="--d:.15">Choose how the next chapter starts.</p>
-    <div class="next-choices rv" style="--d:.2">
-      <div class="panel nchoice">
-        <span class="nc-k">OPTION A - DIRECT LINE</span>
-        <h3>START A CONVERSATION</h3>
-        <p>Hiring for a remote Customer Success, CX, or Support Leadership role? Reach out directly.</p>
-        <div class="nc-acts">
-          <a class="btn primary" href="https://wa.me/201050956809" target="_blank" rel="noopener noreferrer">WHATSAPP ME</a>
-          <a class="btn ghost" href="mailto:Karimhatemalashry@gmail.com">SEND EMAIL</a>
-        </div>
-      </div>
-      <div class="panel nchoice">
-        <span class="nc-k">OPTION B - FULL DOSSIER</span>
-        <h3>TAKE THE STORY WITH YOU</h3>
-        <p>Download my latest ATS-ready CV or connect on LinkedIn to keep in touch for upcoming roles.</p>
-        <div class="nc-acts">
-          <a class="btn amber" href="Karim_Alashry_CV.pdf" download="Karim_Alashry_CV.pdf">DOWNLOAD CV</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/karimalashry/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-        </div>
-      </div>
-    </div>
-    <a class="btn ghost rv" style="--d:.25" href="#home">&uarr; BACK TO THE COVER</a>
-    <span class="pgno" aria-hidden="true"></span>
-  </div>
-</section>
 </main>
 
 <footer>&copy; 2026 Karim Alashry &middot; The Story Behind the Character &middot; Issue #01</footer>
@@ -1200,7 +1260,7 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
       <button class="b-hide" id="bHide" type="button" aria-label="Minimize guide">&times;</button>
     </div>
   </div>
-  <button class="b-restore" id="bRestore" type="button" aria-label="Show Mini Karim guide">SHOW MINI KARIM</button>
+  <button class="b-restore" id="bRestore" type="button" aria-label="Show Mini Karim guide"></button>
 </aside>
 
 <div id="player" class="ready" role="group" aria-label="Background music">
@@ -1213,7 +1273,7 @@ footer{padding:22px 20px 210px;text-align:center;color:var(--muted);font-size:13
     <button class="pbtn sec" id="pMute" type="button" aria-label="Mute music" aria-pressed="false">MUTE</button>
     <input id="vol" type="range" min="0" max="100" value="12" aria-label="Music volume">
   </div>
-  <audio id="bgm" preload="metadata" loop><source src="assets/audio/karim-universe-soundtrack.mp3" type="audio/mpeg"></audio>
+  <audio id="bgm" preload="none" loop><source src="assets/audio/karim-universe-soundtrack.mp3" type="audio/mpeg"></audio>
 </div>
 
 <div id="briefModal" role="dialog" aria-modal="true" aria-labelledby="briefTitle">
@@ -1403,7 +1463,10 @@ copyBtn.addEventListener('click',function(){
 
 /* ================= RENDER INTERACTIVE JOURNEY ================= */
 function imgSrc(n){return 'assets/images/'+n+'.webp'}
-var curJob=0;
+var curJob=0,journeyNear=false;
+function preloadNeighbours(){
+ [1,XP.length-1].forEach(function(d){var im=new Image();im.src=imgSrc(XP[(curJob+d)%XP.length].img)});
+}
 $('#jobTabs').innerHTML=XP.map(function(x,i){
  return '<button class="j-tab" type="button" role="tab" aria-selected="'+(i===0?'true':'false')+'" data-ji="'+i+'"><span class="t-num">ISSUE 0'+(i+1)+'</span><span class="t-co">'+x.tabCo+'</span><span class="t-role">'+x.short+'</span></button>';
 }).join('');
@@ -1418,7 +1481,7 @@ function renderJob(i,scrollToCard){
   if(on&&scrollToCard&&innerWidth<=900){b.scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'})}
  });
  $('#jobStage').innerHTML='<div class="job-stage"><div class="job-grid">'+
-  '<div class="panel art in"><img class="a" src="'+imgSrc(x.img)+'" alt="Comic scene for '+x.role+' at '+x.co+'" style="object-position:'+x.pos+'"><div class="tint" style="background:'+x.tint+'"></div><div class="vignette"></div><div class="dots"></div><span class="scene">SCENE 0'+(curJob+1)+'</span>'+
+  '<div class="panel art in"><img class="a" src="'+imgSrc(x.img)+'" '+(journeyNear?'':'loading="lazy" ')+'alt="Comic scene for '+x.role+' at '+x.co+'" style="object-position:'+x.pos+'"><div class="tint" style="background:'+x.tint+'"></div><div class="vignette"></div><div class="dots"></div><span class="scene">SCENE 0'+(curJob+1)+'</span>'+
   '<div class="bub in'+(w[2].indexOf('right')===0?' r':'')+'" style="'+w[2]+'">'+w[1]+'</div><span class="sfx2 in" style="'+(w[2].indexOf('right')===0?'left':'right')+':12px;top:42px;--r:'+(curJob%2?'7':'-8')+'deg;font-size:clamp(30px,4.5vw,54px)">'+w[0]+'</span></div>'+
   '<div class="panel info in"><div class="nar in">EXPERIENCE 0'+(curJob+1)+' &bull; '+x.loc+'</div><div class="co">'+x.co+'</div><h3>'+x.role+'</h3><div class="meta"><b>'+x.per+'</b><span>'+x.loc+'</span></div><p class="resp">'+x.sum+'</p>'+
   '<ul class="ach" id="achList">'+x.ach.map(function(a,idx){return '<li class="'+(hasMore&&idx>=3?'extra':'')+'">'+a+'</li>'}).join('')+'</ul>'+
@@ -1430,6 +1493,7 @@ function renderJob(i,scrollToCard){
  $('#nextJob').addEventListener('click',function(){if(window.playComicSfx)window.playComicSfx('tab');renderJob(curJob+1,true)});
  var tg=$('#expToggle');
  if(tg){tg.addEventListener('click',function(){var ul=$('#achList'),open=ul.classList.toggle('expanded');tg.setAttribute('aria-expanded',open);tg.textContent=currentLanguage==='ar'?(open?'- عرض أقل':'+ عرض جميع الإنجازات ('+x.ach.length+')'):(open?'- SHOW LESS':'+ SHOW ALL '+x.ach.length+' ACHIEVEMENTS')})}
+ if(journeyNear)preloadNeighbours();
  if(scrollToCard){
   var rect=$('#jobTabs').getBoundingClientRect();
   if(rect.top<76){window.scrollTo({top:window.scrollY+rect.top-76,behavior:RM?'auto':'smooth'})}
@@ -1437,16 +1501,35 @@ function renderJob(i,scrollToCard){
 }
 $$('.j-tab').forEach(function(b){b.addEventListener('click',function(){if(window.playComicSfx)window.playComicSfx('tab');renderJob(+b.dataset.ji,false)})});
 renderJob(0,false);
-addEventListener('load',function(){
- XP.forEach(function(x){var im=new Image();im.src=imgSrc(x.img)});
- ['buddy-idle','buddy-talk','buddy-walk1','buddy-walk2','buddy-panic','buddy-tired'].forEach(function(n){var im=new Image();im.src=imgSrc(n)});
-});
+/* Only fetch the big scenes once the reader gets close to the journey */
+new IntersectionObserver(function(es,o){
+ if(!es.some(function(e){return e.isIntersecting}))return;
+ o.disconnect();journeyNear=true;preloadNeighbours();
+},{rootMargin:'600px 0px'}).observe($('#journey'));
+/* Swipe the job card to change role on touch screens */
+(function(){
+ var sx=0,sy=0,el=$('#jobStage');
+ el.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
+ el.addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8)return;
+  var next=dx<0;if(currentLanguage==='ar')next=!next;
+  renderJob(curJob+(next?1:-1),true);
+ },{passive:true});
+})();
 
 /* ================= RENDER SKILLS ================= */
 $('#skillGrid').innerHTML=['cs','ops','tools','ai'].map(function(c,i){
  return '<div class="panel sk" data-cat="'+c+'" style="--d:'+(i*.05)+';--dx:'+(i%2?'20px':'-20px')+'"><div class="ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[c]+'</svg>'+CATS[c][0].replace(/&/g,'&amp;')+'</div><div class="chips">'+
   CATS[c][1].map(function(s,j){return '<span class="chip'+(c==='tools'?' exact':'')+'" style="--k:'+j+'">'+s.replace(/&/g,'&amp;')+'</span>'}).join('')+'</div></div>';
 }).join('');
+
+$('#skillGrid').addEventListener('click',function(e){
+ var c=e.target.closest('.chip');if(!c)return;
+ var was=c.classList.contains('on');
+ $$('.chip.on',this).forEach(function(x){x.classList.remove('on')});
+ c.classList.toggle('on',!was);
+});
 
 /* ================= LIVE TRANSFORMATION SCRUBBER (IMPACT SIMULATOR) ================= */
 var baStage=$('#baStage'),baRange=$('#baRange'),baStateBadge=$('#baStateBadge'),baMetricLbl=$('#baMetricLbl');
@@ -1645,12 +1728,33 @@ $('#vids').innerHTML=VIDEOS.map(function(v,i){
  '<div class="vm"><img src="'+v.p+'" alt="Comic-cover thumbnail for '+v.t+'" loading="lazy" width="540" height="960"><div class="shade"></div><span class="vbadge">'+(v.badge||'14s PREVIEW')+'</span>'+
  '<button class="play" type="button" aria-label="Watch episode: '+v.t+'"><span class="play-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span></button>'+
  (v.hideT?'':'<div class="vt"><div class="t'+(v.en?' en':'')+'" dir="auto" lang="ar">'+v.t+'</div></div>')+'</div>'+
- '<div class="foot"><a class="vlink" href="'+v.u+'" target="_blank" rel="noopener noreferrer">WATCH EPISODE &rarr;</a></div></article>';
+ '<div class="foot"><a class="vlink" href="'+v.u+'" target="_blank" rel="noopener noreferrer">OPEN ON YOUTUBE &rarr;</a></div></article>';
 }).join('');
 
 $('#gallery').innerHTML=PHOTOS.map(function(p,i){
  return '<button class="panel shot" type="button" data-i="'+i+'" style="--d:'+(i*.04)+';--dy:20px" aria-label="Open '+p+'"><img src="assets/images/photo-0'+(i+1)+'.webp" alt="'+PHOTO_ALT[i]+'" loading="lazy" width="1152" height="1536"><span class="cap">'+p+'</span></button>';
 }).join('');
+
+/* ================= MOBILE CAROUSELS (dots are hidden on desktop by CSS) ================= */
+$$('#skillGrid,#missionsGrid,#certs,#vids,#gallery').forEach(function(track){
+ track.classList.add('car-track');
+ var cards=Array.prototype.slice.call(track.children),nav=document.createElement('div'),queued=false;
+ nav.className='car-nav';
+ nav.innerHTML=cards.map(function(c,i){return '<button type="button" aria-label="'+(i+1)+' / '+cards.length+'"><i></i></button>'}).join('');
+ track.parentNode.insertBefore(nav,track.nextSibling);
+ var dots=$$('button',nav);
+ function offset(c){var a=track.getBoundingClientRect(),b=c.getBoundingClientRect();return (b.left+b.width/2)-(a.left+a.width/2)}
+ function sync(){
+  queued=false;
+  var best=0,min=Infinity,atStart=Math.abs(track.scrollLeft)<8,atEnd=Math.abs(track.scrollLeft)+track.clientWidth>track.scrollWidth-8;
+  cards.forEach(function(c,i){var d=Math.abs(offset(c));if(d<min){min=d;best=i}});
+  if(atStart)best=0;else if(atEnd)best=cards.length-1;
+  dots.forEach(function(d,i){d.classList.toggle('on',i===best);if(i===best)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
+ }
+ dots.forEach(function(d,i){d.addEventListener('click',function(){track.scrollBy({left:offset(cards[i]),behavior:RM?'auto':'smooth'})})});
+ track.addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(sync)}},{passive:true});
+ sync();
+});
 
 /* headline line-reveal */
 $$('.hl').forEach(function(el){var parts=el.innerHTML.split(/<br\s*\/?>/i);el.innerHTML=parts.map(function(t,i){return '<span class="ln"><span style="--i:'+i+'">'+t+'</span></span>'}).join('')});
@@ -1680,8 +1784,7 @@ var CHAP_AR={
  'CHAPTER 04 - CERTIFICATIONS':'الفصل 04 - الشهادات',
  'CHAPTER 05 - CREATIVE UNIVERSE':'الفصل 05 - العالم الإبداعي',
  'CHAPTER 05 - THROUGH MY LENS':'الفصل 05 - من خلال عدستي',
- 'FINAL CHAPTER - THE NEXT CHAPTER':'الفصل الأخير - الفصل القادم',
- 'THE END (FOR NOW)':'النهاية (حالياً)'
+ 'FINAL CHAPTER - THE NEXT CHAPTER':'الفصل الأخير - الفصل القادم'
 };
 function chapLabel(chap){return (window.KARIM_LANG==='ar')?(CHAP_AR[chap]||chap):chap}
 function pad(n){return n<10?'0'+n:''+n}
@@ -1733,6 +1836,14 @@ function frame(){
    t.className='htick'+(i<cur?' on':(i===cur?' cur':''));
    t.setAttribute('aria-label',(isAr?'الانتقال إلى ':'Jump to ')+chapLabel(pages[i].dataset.chap));
    if(i===cur)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current');
+  });
+  $('#dkChap').textContent=chapLabel(pg.dataset.chap);
+  $('#dkPage').textContent=pad(cur+1)+' / '+pad(TOTAL);
+  $('#dkFill').style.width=((cur+1)/TOTAL*100)+'%';
+  $$('#dock a').forEach(function(a){
+   /* chapters without their own button light up the closest earlier one */
+   var on=a.dataset.s===({superpowers:'journey',education:'missions'}[pg.dataset.nav]||pg.dataset.nav);
+   a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
   });
   document.body.style.setProperty('--scene',pg.dataset.scene);
   navA.forEach(function(a){var on=a.dataset.s===pg.dataset.nav;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
@@ -1865,23 +1976,18 @@ ui();
 
 /* ================= VIDEO PREVIEWS ================= */
 var activeV=null,stopBuddyVoice=function(){};
-function stopVideo(){if(!activeV)return;var card=activeV.card,v=activeV.el;activeV=null;v.pause();v.remove();$('.play',card).style.display='';$('.vbadge',card).style.display='';var vt=$('.vt',card);if(vt)vt.style.display='';restore()}
+function stopVideo(){if(!activeV)return;var card=activeV.card,v=activeV.el;activeV=null;v.remove();$('.play',card).style.display='';$('.vbadge',card).style.display='';var vt=$('.vt',card);if(vt)vt.style.display='';restore()}
 $$('.vc').forEach(function(card){
  var d=VIDEOS[+card.dataset.i],media=$('.vm',card);
  $('.play',card).addEventListener('click',function(){
   trackEvent('video_preview_play',{video_title:d.t});
-  if(!d.v){
-   if(d.u)window.open(d.u,'_blank','noopener,noreferrer');
-   return;
-  }
   stopVideo();stopBuddyVoice();
-  var v=document.createElement('video');v.src=d.v;v.poster=d.p;v.controls=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.setAttribute('aria-label','Preview: '+d.t);
+  var id=d.u.split('/').pop(),v=document.createElement('iframe');
+  v.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+  v.title=d.t;v.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';v.allowFullscreen=true;
+  v.referrerPolicy='strict-origin-when-cross-origin';
   media.appendChild(v);$('.play',card).style.display='none';$('.vbadge',card).style.display='none';var vt=$('.vt',card);if(vt)vt.style.display='none';activeV={card:card,el:v};
-  v.addEventListener('play',function(){stopBuddyVoice();duck()});
-  v.addEventListener('pause',function(){if(!v.ended&&activeV&&activeV.el===v)restore()});
-  v.addEventListener('ended',function(){if(activeV&&activeV.el===v)stopVideo()});
-  v.addEventListener('error',function(){if(activeV&&activeV.el===v){stopVideo();toast('VIDEO','Preview unavailable. Use WATCH FULL VIDEO instead.')}});
-  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+  duck();v.focus();
  });
 });
 var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&activeV&&activeV.card===e.target)stopVideo()})},{threshold:0});$$('.vc').forEach(function(c){vio.observe(c)});
@@ -1907,8 +2013,7 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
   creative:[['PLOT TWIST!','Plot twist! This is my voice-over side. Hit play for a quick preview.','creative'],['مفاجأة!','استنى استنى... هنا القصة بدأت تقلب! ده الجانب الإبداعي. دوس تشغيل واسمع بنفسك!','creative']],
   lens:[['PHOTOGRAPHY','A few street and night frames through my lens. Tap any shot to zoom in.','lens'],['التصوير','وهنا بنفصل شوية مع الكاميرا. لقطات من الشارع وتصوير ليلي، اضغط على أي صورة وعيش المود.','lens']],
   universe:[['CREATIVE SIDE','Comics, voice-over, rap, and photography. There’s more to the character than dashboards.','universe'],['الجانب الإبداعي','كوميكس، فويس أوفر، راب، وتصوير! عشان في الآخر الشخص دايماً أكبر بكتير من مجرد Job Title.','universe']],
-  contact:[['FINAL SCENE','Final scene! WhatsApp, Email, or LinkedIn. Pick your favorite way to say hello.','contact'],['المشهد الأخير','وصلنا لأهم نقطة! لو شايف إننا نقدر نعمل شغل قوي سوا، واتساب، إيميل، ولينكد إن قدامك... يلا نتكلم!','contact']],
-  end:[['THE END?','You made it to the end! Pick Option A or B to start the next chapter.','end'],['النهاية؟','عاش، كملت القصة للآخر! بس الحكاية لسه مخلصتش... اختار الكارت الأول أو التاني وخلينا نبدأ الفصل الجاي سوا!','end']]
+  contact:[['FINAL SCENE','Final scene! WhatsApp, Email, or LinkedIn. Pick your favorite way to say hello.','contact'],['المشهد الأخير','وصلنا لأهم نقطة! لو شايف إننا نقدر نعمل شغل قوي سوا، واتساب، إيميل، ولينكد إن قدامك... يلا نتكلم!','contact']]
  };
  var PANICS=[
   [['Whoa, whoa, slow down! You’re scrolling way too fast, my knees can’t take this!','panic1'],['حاسب حاسب! إيه السرعة دي كلها؟! أنا هقع من الشاشة، بالراحة شوية!','panic1']],
@@ -1916,7 +2021,7 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
  ];
 
  function getVoiceKeyForSection(id){
-  return ({home:'home',journey:'journey',superpowers:'skills',missions:'missions',education:'education',certifications:'certs',creative:'creative',lens:'lens',universe:'universe',contact:'contact',end:'end'})[id]||'home';
+  return ({home:'home',journey:'journey',superpowers:'skills',missions:'missions',education:'education',certifications:'certs',creative:'creative',lens:'lens',universe:'universe',contact:'contact'})[id]||'home';
  }
 
  var voiceEl=new Audio();
@@ -1926,9 +2031,8 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
  var curSprite='idle',walkFrame=0,walkDist=0,dir=1,bubShownY=0;
  var lastY=scrollY,lastT=performance.now(),fastAccum=0,navLockUntil=0;
  var stopTimer=null,hideBubTimer=null,recoverTimer=null,idleTimer=null,panicFallbackTimer=null;
- var curX=360,targetX=360,moveRaf=null;
  var language=window.KARIM_LANG||'en';
- var VOICE_KEYS=['home','journey','skills','missions','education','certs','creative','lens','universe','contact','end','panic1','panic2','tired'];
+ var VOICE_KEYS=['home','journey','skills','missions','education','certs','creative','lens','universe','contact','panic1','panic2','tired'];
 
  function setSprite(key){
   if(curSprite===key)return;
@@ -1939,8 +2043,7 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
   bImg.style.setProperty('--flip',f);
  }
  function pointInwardFlip(){
-  if(mobile())return -1;
-  return (curX + 85) < (innerWidth * 0.5) ? -1 : 1;
+  return innerWidth<1024?-1:1;
  }
  function walkFlip(){
   return language==='ar' ? -dir : dir;
@@ -1990,7 +2093,8 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
  }
  function updateVoiceLabel(){
   bVoiceTxt.textContent=language==='ar'?(voiceOn?'الصوت يعمل':'الصوت متوقف'):(voiceOn?'VOICE ON':'VOICE OFF');
-  bRestore.textContent=language==='ar'?'إظهار كريم الصغير':'SHOW MINI KARIM';
+  var rl=language==='ar'?'إظهار كريم الصغير':'Show Mini Karim';
+  bRestore.setAttribute('aria-label',rl);bRestore.title=rl;
  }
 
  function voiceFile(key){return 'buddy-'+key+(language==='ar'?'-ar':'')}
@@ -2120,7 +2224,7 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
    if(mood==='talk'){
     idleTimer=setTimeout(function(){if(state==='talk'&&!isSpeaking)setMood('idle')},2200);
    }
-   var ms=(opts&&opts.autoHide!==undefined)?opts.autoHide:(mood==='panic'?0:(mobile()?4200:6200));
+   var ms=(opts&&opts.autoHide!==undefined)?opts.autoHide:(mood==='panic'?0:4200);
    if(ms>0)scheduleBubbleHide(ms);
   }
  }
@@ -2171,46 +2275,25 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
   speak(info[0],info[1],'talk',playAudio===false?null:info[2],'section');
  }
 
- /* Safe horizontal track between left HUD and right Music Button on Desktop */
- function computeTargetX(){
-  if(mobile()||buddy.classList.contains('min'))return;
-  var hudR=hud?hud.getBoundingClientRect().right:240;
-  var plL=player?player.getBoundingClientRect().left:(innerWidth-140);
-  var minX=Math.max(hudR+18,Math.min(innerWidth*0.34,plL-220));
-  var maxX=Math.max(minX,plL-180);
-  var H=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-  var prog=clamp(scrollY/H,0,1);
-  targetX=language==='ar'?(maxX-prog*(maxX-minX)):(minX+prog*(maxX-minX));
+ /* Mini Karim never stands on the content: he uses the empty page margin when there
+    is one, otherwise he shrinks to a round badge beside the music button. */
+ function syncPosition(){
+  var gutter=(document.documentElement.clientWidth-1220)/2,stand=gutter>=96,w=Math.min(162,gutter-16);
+  buddy.classList.toggle('stand',stand);
+  buddy.classList.toggle('badge',!stand&&innerWidth>=1024);
+  buddy.style.setProperty('--bw',Math.max(80,w)+'px');
+  buddy.style.setProperty('--bx',Math.max(6,(gutter-w)/2)+'px');
+  buddy.style.setProperty('--pw',player.offsetWidth+'px');
  }
- function animateX(){
-  if(mobile()||buddy.classList.contains('min')){moveRaf=null;return}
-  var diff=targetX-curX;
-  if(Math.abs(diff)<0.6){
-   curX=targetX;
-   buddy.style.transform='translate3d('+curX.toFixed(1)+'px,0,0)';
-   moveRaf=null;
-   return;
-  }
-  curX+=diff*0.22;
-  buddy.style.transform='translate3d('+curX.toFixed(1)+'px,0,0)';
-  moveRaf=requestAnimationFrame(animateX);
- }
- function syncPosition(instant){
-  computeTargetX();
-  if(mobile()||buddy.classList.contains('min'))return;
-  if(instant||RM){
-   curX=targetX;
-   buddy.style.transform='translate3d('+curX.toFixed(1)+'px,0,0)';
-  }else if(!moveRaf){
-   moveRaf=requestAnimationFrame(animateX);
-  }
+ function preloadSprites(){
+  Object.keys(SPRITES).forEach(function(k){var im=new Image();im.src=SPRITES[k]});
  }
 
  window.setMiniLanguage=function(l){
   language=l==='ar'?'ar':'en';
   stopBuddyVoice();
   updateVoiceLabel();
-  syncPosition(true);
+  syncPosition();
   if(buddy.classList.contains('show-bub')){
    var info=(SEC_DATA[getCurSectionId()]||SEC_DATA.home)[language==='ar'?1:0];
    bTag.textContent=info[0];bMsg.textContent=info[1];
@@ -2230,8 +2313,6 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
   var now=performance.now(),y=scrollY,dy=y-lastY,dt=Math.max(now-lastT,16);
   lastY=y;lastT=now;
   if(Math.abs(dy)>0.5)dir=dy>0?1:-1;
-
-  syncPosition(false);
 
   var speed=dy/dt;
   var panicCooldownReady=(now-lastPanicAt)>8000;
@@ -2296,7 +2377,7 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
   },250);
  },{passive:true});
 
- addEventListener('resize',function(){syncPosition(true)});
+ addEventListener('resize',function(){syncPosition()});
 
  function setVoiceState(on){
   if(on)ensureAudioContext();
@@ -2344,21 +2425,23 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
 
  bRestore.addEventListener('click',function(){
   buddy.classList.remove('min');
-  syncPosition(true);
+  preloadSprites();
+  syncPosition();
   announceSection(true,voiceOn);
  });
 
  if(window.innerWidth<1024){buddy.classList.add('min')}
+ addEventListener('load',function(){syncPosition();if(!buddy.classList.contains('min'))preloadSprites()});
  updateVoiceLabel();
- syncPosition(true);
+ syncPosition();
  setTimeout(function(){
-  syncPosition(true);
+  syncPosition();
   if(!buddy.classList.contains('min')){
    lastSec=getCurSectionId();
    speak(
     language==='ar'?'كريم الصغير':'MINI KARIM',
     language==='ar'?'أهلاً! اضغط عليّ لتشغيل صوتي، أو انزل تحت لفتح القصة.':'Hey, I’m Karim! Tap me for voice, or scroll down.',
-    'talk',null,'',{autoHide:mobile()?3600:5000}
+    'talk',null,'',{autoHide:3600}
    );
   }
  },800);
@@ -2373,6 +2456,7 @@ window.addEventListener('resize',function(){if(window.innerWidth>=900){closeMobi
 
 /* ================= BILINGUAL UI ================= */
 var AR_UI={
+ 'Creative':'الإبداع','OPEN ON YOUTUBE →':'افتح على YouTube ←',
  'Home':'الرئيسية','Journey':'الرحلة','Superpowers':'المهارات','Missions':'الإنجازات','Education':'التعليم','Creative Side':'الجانب الإبداعي','Contact':'تواصل',
  'OPEN TO REMOTE ROLES • CS & CX LEADERSHIP':'متاح للفرص عن بُعد • قيادة خدمة وتجربة العملاء',
  'A PROFESSIONAL JOURNEY • A CREATIVE UNIVERSE':'رحلة مهنية • عالم إبداعي',
@@ -2385,7 +2469,7 @@ var AR_UI={
  'Five roles across Kuwait, Saudi Arabia, and the UK. Select any chapter below to inspect the mission and results.':'خمس محطات مهنية بين الكويت والسعودية والمملكة المتحدة. اختر أي فصل لاستكشاف المسؤوليات والنتائج.',
  'NEXT UP':'الفصل التالي','The exact toolkit, channels, and AI workflows behind these results.':'الأدوات والقنوات وسير العمل المدعوم بالذكاء الاصطناعي وراء هذه النتائج.','SEE SUPERPOWERS →':'استكشف المهارات ←',
  'THE SKILLS BEHIND':'المهارات وراء','THE':'هذه','RESULTS.':'النتائج.',
- 'Every ability comes straight from my CV. Hover a skill to power it up.':'كل مهارة هنا مستمدة من خبرتي العملية. مرّر على أي مهارة لاستكشافها.',
+ 'Every ability comes straight from my CV. Hover or tap a skill to power it up.':'كل مهارة هنا مستمدة من خبرتي العملية. مرّر أو اضغط على أي مهارة لتفعيلها.',
  'The exact toolkit, channels, and AI workflows behind these results.':'الأدوات والقنوات وسير العمل المدعوم بالذكاء الاصطناعي وراء هذه النتائج.',
  'THE WORK SPEAKS':'النتائج تتحدث','FOR':'عن','ITSELF.':'نفسها.',
  'Slide to compare before vs. after, then tap any mission card below to reveal the Challenge, Action, and Result.':'حرّك الشريط للمقارنة بين الوضع قبل وبعد، ثم اقلب أي بطاقة لاستكشاف التحدي والإجراء والنتيجة.',
@@ -2561,11 +2645,11 @@ Object.assign(AR_UI,{
  'VIEW CERTIFICATE':'عرض الشهادة','SOUND OFF':'الصوت متوقف','SOUND ON':'الصوت يعمل'
 });
 Object.assign(AR_UI,{
- 'Skip to content':'تخطَّ إلى المحتوى','THE COVER':'الغلاف','PAGE 01 / 11':'صفحة 01 / 11','PAGE 01: COVER':'صفحة 01: الغلاف',
+ 'Skip to content':'تخطَّ إلى المحتوى','THE COVER':'الغلاف','PAGE 01: COVER':'صفحة 01: الغلاف',
  'Professional Experience':'الخبرة المهنية','Churn Cut at KANZ':'خفض فقد العملاء في KANZ','Agents Mentored':'موظفون تم تدريبهم',
  'KUWAIT':'الكويت','SAUDI ARABIA':'السعودية','UK':'المملكة المتحدة','EDUCATION':'التعليم','LANGUAGES.':'اللغات.',
  'Voice-over':'تعليق صوتي','Narration':'سرد','Storytelling':'حكي القصص','Creative audio production':'إنتاج صوتي إبداعي','Content creation':'صناعة المحتوى',
- 'ON AIR!':'على الهواء!','A. VOICE OVER & CONTENT CREATION':'أ. التعليق الصوتي وصناعة المحتوى','CREATOR · HOST · VOICE-OVER':'مؤسس ومقدم البرنامج · تعليق صوتي','Creator, writer, and voice-over host of Kora Fi El Out — an independent Arabic satirical football analytics show blending verified stats with comic-book storytelling.':'مؤسس وكاتب ومقدم برنامج كورة في الأوت — برنامج تحليل كورة عربي ساخر مستقل يجمع بين الأرقام الموثّقة والسرد القصصي بأسلوب الكوميكس.','2.5M+ VIEWS':'+2.5 مليون مشاهدة','718K+ VIEWS':'+718 ألف مشاهدة','280K+ VIEWS':'+280 ألف مشاهدة','TOP EPISODE':'حلقة مميزة','13 EPISODES':'13 حلقة','5 PLATFORMS':'5 منصات','VISIT OFFICIAL HUB →':'زُر الموقع الرسمي ←','WATCH EPISODE →':'شاهد الحلقة ←','Tap any episode cover to watch directly, or explore the full interactive archive and verified data sources on korafielout.pages.dev.':'اضغط على أي غلاف لمشاهدة الحلقة مباشرة، أو تصفّح الأرشيف التفاعلي الكامل والمصادر الموثّقة على korafielout.pages.dev.',
+ 'ON AIR!':'على الهواء!','A. VOICE OVER & CONTENT CREATION':'أ. التعليق الصوتي وصناعة المحتوى','CREATOR · HOST · VOICE-OVER':'مؤسس ومقدم البرنامج · تعليق صوتي','Creator, writer, and voice-over host of Kora Fi El Out — an independent Arabic satirical football analytics show blending verified stats with comic-book storytelling.':'مؤسس وكاتب ومقدم برنامج كورة في الأوت — برنامج تحليل كورة عربي ساخر مستقل يجمع بين الأرقام الموثّقة والسرد القصصي بأسلوب الكوميكس.','2.5M+ VIEWS':'+2.5 مليون مشاهدة','718K+ VIEWS':'+718 ألف مشاهدة','280K+ VIEWS':'+280 ألف مشاهدة','TOP EPISODE':'حلقة مميزة','13 EPISODES':'13 حلقة','5 PLATFORMS':'5 منصات','VISIT OFFICIAL HUB →':'زُر الموقع الرسمي ←','WATCH EPISODE →':'شاهد الحلقة ←','Tap any episode cover to watch it right here, or explore the full interactive archive and verified data sources on korafielout.pages.dev.':'اضغط على أي غلاف لمشاهدة الحلقة مباشرة، أو تصفّح الأرشيف التفاعلي الكامل والمصادر الموثّقة على korafielout.pages.dev.',
  'B. PHOTOGRAPHY':'ب. التصوير','Places, architecture, lighting, streets and everyday scenes. Tap any frame to view it full size.':'أماكن وعمارة وإضاءة وشوارع ومشاهد يومية. اضغط على أي صورة لعرضها بالحجم الكامل.',
  'C. CREATIVE UNIVERSE':'ج. العالم الإبداعي','Creative direction':'إخراج إبداعي','Visual storytelling':'سرد بصري','FOLLOW THE STORY ON INSTAGRAM':'تابع الحكاية على Instagram',
  'FINAL CHAPTER':'الفصل الأخير','What’s next?':'ماذا بعد؟','THE NEXT CHAPTER':'الفصل القادم','STARTS':'يبدأ','HERE.':'من هنا.',
@@ -2645,7 +2729,7 @@ Object.assign(AR_UI,{
 function translateStatic(){
  var root=document.body,walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),node;
  while((node=walker.nextNode())){
-  if(node.parentElement&&(node.parentElement.closest('#buddy')||node.parentElement.closest('#player')||node.parentElement.closest('#langToggle')||node.parentElement.closest('#hud')||node.parentElement.closest('#baStage')||node.parentElement.closest('#baSummary')||node.parentElement.closest('#briefModal')))continue;
+  if(node.parentElement&&(node.parentElement.closest('#buddy')||node.parentElement.closest('#player')||node.parentElement.closest('#langToggle')||node.parentElement.closest('#hud')||node.parentElement.closest('.dk-top')||node.parentElement.closest('#baStage')||node.parentElement.closest('#baSummary')||node.parentElement.closest('#briefModal')))continue;
   if(!node.__enText)node.__enText=node.nodeValue;
   var original=node.__enText.trim();
   if(!original)continue;
