@@ -10,13 +10,13 @@ An interactive comic-book portfolio. Static HTML, CSS and vanilla JavaScript (CS
 karim-portfolio/
   index.html
   README.md
+  Karim_Alashry_CV.pdf
   assets/
     images/
       karim-character-panels.png      official multi-panel image (source)
       karim-comic-portrait.png/.webp  central portrait (png = full-res source, webp = used on page)
       crop-voice / photo / cx / team / creative / rap / face .webp   panel crops
       photo-01 ... photo-05.webp      photographs, in the order you supplied them
-    documents/Karim-Alashry-CV.pdf
     audio/karim-universe-soundtrack.mp3
   previews/
     open-cage-preview.mp4/.jpg   لعنة القفص المفتوح
@@ -35,7 +35,7 @@ then open http://localhost:8000
 - **Music**: replace `assets/audio/karim-universe-soundtrack.mp3` (same name). If missing, the player shows UNAVAILABLE and nothing else breaks. Music never autoplays, is only downloaded when played, and pauses while a video plays.
 - **Videos**: edit the `VIDEOS` array. `u` is the YouTube Shorts link (the episode plays inside the page from it) and `p` is the cover image. The files in `previews/` are not used by the page.
 - **Photos**: replace `photo-0X.webp`; captions are archival (SHOT 01-05) only.
-- **CV**: replace `Karim_Alashry_CV.pdf` in the repo root. This is the only file the site links to; `assets/documents/Karim-Alashry-CV.pdf` is an older version that is not used.
+- **CV**: replace `Karim_Alashry_CV.pdf` in the repo root. It is the only CV file.
 - **Social preview**: replace `assets/images/og-cover.jpg` (1200x630).
 - **Image weight**: keep scene images as WebP around quality 80 (300-400 KB each).
 
