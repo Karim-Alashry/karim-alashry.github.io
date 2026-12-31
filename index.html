@@ -210,6 +210,8 @@ nav.top{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:300;disp
 .j-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-bottom:22px}
 .route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-comic);letter-spacing:.1em;font-size:17px}
 .route span{background:var(--off);color:var(--black);padding:3px 11px;border:3px solid var(--black);box-shadow:3px 3px 0 var(--pink)}
+
+.route b{font-weight:400;color:var(--cyan)}
 .route i{font-style:normal;color:var(--amber)}
 
 .j-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
@@ -930,6 +932,8 @@ footer{padding-bottom:96px}
   .g-cases{grid-template-columns:1fr}.game{padding:16px}
   .sm-jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.sm-jobs > i{display:none}
 }
+.promo{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:3px 11px;border:2px solid var(--green);color:#A7F3D0;font-size:13.5px;font-weight:700}.promo i{font-style:normal;font-size:10px}
+.rtl #buddy.stand .b-voice{font-size:10.5px;gap:3px}.rtl #buddy.stand .b-ctrls{padding:3px 4px;gap:1px}
 </style>
 </head>
 <body>
@@ -1038,9 +1042,9 @@ footer{padding-bottom:96px}
       <div>
         <div class="nar rv" style="--d:0">CHAPTER 01</div>
         <h2 class="big-title hl" id="h-journey" style="margin-top:14px">EVERY CHAPTER<br>MADE ME <em>BETTER.</em></h2>
-        <p class="sub rv" style="--d:.12">Five roles across Kuwait, Saudi Arabia, and the UK. Select any chapter below to inspect the mission and results.</p>
+        <p class="sub rv" style="--d:.12">Five roles serving customers in Kuwait, Saudi Arabia, and the UK. Select any chapter below to inspect the mission and results.</p>
       </div>
-      <div class="route rv" style="--d:.16"><span>KUWAIT</span><i>&rarr;</i><span>SAUDI ARABIA</span><i>&rarr;</i><span>UK</span></div>
+      <div class="route rv" style="--d:.16"><b>MARKETS SERVED</b><span>KUWAIT</span><i>&rarr;</i><span>SAUDI ARABIA</span><i>&rarr;</i><span>UK</span></div>
     </div>
     <div class="j-tabs rv" id="jobTabs" role="tablist" aria-label="Career chapters" style="--d:.16"></div>
     <div id="jobStage" role="tabpanel" aria-live="polite"></div>
@@ -1412,15 +1416,15 @@ var XP=[
    'Established structured daily communication and follow-up processes to identify disengaged subscribers, address cancellation risks, and strengthen customer relationships.'],
   met:['56% → 27% churn','500-1,000 subscribers','20-50 onboarded / month','50-100 escalations / month'],
   tags:['Customer Retention','Churn Reduction','Onboarding','Escalation Management','Customer Engagement']},
- {co:'TGC',tabCo:'TGC',short:'CX Manager',role:'Customer Experience Manager',per:'September 2024 - December 2025',loc:'Saudi Arabia | Remote',img:'scene-tgc-lead',pos:'50% 20%',tint:'#e11d48',w:['BOOM!','Mentored 15+ agents','right:14px;bottom:44px'],
+ {co:'TGC',tabCo:'TGC',short:'CX Manager',role:'Customer Experience Manager',promo:'Promoted from Subject Matter Expert',per:'September 2024 - December 2025',loc:'Saudi Arabia | Remote',img:'scene-tgc-lead',pos:'50% 20%',tint:'#e11d48',w:['BOOM!','Mentored 15+ agents','right:14px;bottom:44px'],
   sum:'Led customer experience across multiple product lines, balancing satisfaction, retention, and service quality.',
   ach:['Led customer experience operations across multiple product lines, focusing on customer satisfaction, retention, and service quality.',
-   'Reduced customer churn by 22 percentage points through targeted retention initiatives and structured customer engagement processes.',
+   'Reduced customer churn by 22% through targeted retention initiatives and structured customer engagement processes.',
    'Improved product documentation clarity by 40% through cross-functional collaboration, reducing information gaps and supporting faster customer issue resolution.',
    'Mentored and supported 15+ customer service agents, contributing to a 35% improvement in the team’s average resolution time through coaching, knowledge sharing, and performance guidance.'],
-  met:['-22 pts churn','+40% documentation clarity','15+ agents mentored','35% faster resolution'],
+  met:['-22% churn','+40% documentation clarity','15+ agents mentored','35% faster resolution'],
   tags:['CX Management','Customer Retention','Agent Coaching & Training','Support Team Leadership']},
- {co:'TGC',tabCo:'TGC',short:'SME',role:'Subject Matter Expert',per:'March 2024 - September 2024',loc:'Saudi Arabia | Remote',img:'crop-team',pos:'50% 40%',tint:'#f59e0b',w:['#1!','Ranked #1 among agents','left:14px;bottom:44px'],
+ {co:'TGC',tabCo:'TGC',short:'SME',role:'Subject Matter Expert',promo:'Promoted from Customer Service Agent',per:'March 2024 - September 2024',loc:'Saudi Arabia | Remote',img:'crop-team',pos:'50% 40%',tint:'#f59e0b',w:['#1!','Ranked #1 among agents','left:14px;bottom:44px'],
   sum:'Top-ranked agent and product expert delivering bilingual Arabic/English support at high volume.',
   ach:['Ranked #1 among agents after resolving 30,836+ customer inquiries within 12 months across Agent and SME roles.',
    'Achieved 77.1% CSAT, exceeding the team average by 12.1%.',
@@ -1440,8 +1444,8 @@ var XP=[
    'Managed customer complaints, order inquiries, and product-related issues through Zendesk, maintaining accurate ticket records, follow-ups, and escalations.'],
   met:['~250 inquiries / day','9 channels','88% FCR','4/5 CSAT'],
   tags:['Omnichannel Support','Zendesk','Complaint Management','WhatsApp Business']},
- {co:'KOUT FOOD GROUP',tabCo:'KOUT FOOD',short:'CS Agent',role:'Customer Service Agent',per:'February 2021 - May 2023',loc:'Kuwait',img:'scene-kout',pos:'50% 22%',tint:'#7c3aed',w:['POP!','+25% satisfaction','left:14px;bottom:44px'],
-  sum:'Customer service across multiple restaurant brands, including Taco Bell, Burger King, and Applebee’s.',
+ {co:'ETISAL INTERNATIONAL GROUP',tabCo:'ETISAL',short:'CS Representative',role:'Customer Service Representative',per:'February 2021 - May 2023',loc:'Cairo, Egypt',client:'Client account: Kout Food Group, Kuwait',img:'scene-kout',pos:'50% 22%',tint:'#7c3aed',w:['POP!','+25% satisfaction','left:14px;bottom:44px'],
+  sum:'Outsourced customer service for Kout Food Group restaurant brands, including Taco Bell, Burger King, and Applebee’s.',
   ach:['Resolved customer inquiries and complaints efficiently across multiple restaurant brands, improving satisfaction ratings by 25% through implementation of a streamlined communication protocol and advanced CRM tools.',
    'Facilitated a comprehensive training program for new hires in customer engagement and complaint resolution, leading to a 30% improvement in first-call resolution rates across franchises (Taco Bell and Burger King).',
    'Coordinated inter-departmental communications to address service disruptions promptly, reducing response times by 40% and enhancing customer retention for outlets (Applebee’s and Taco Bell).'],
@@ -1504,7 +1508,7 @@ var MIS=[
  ['06','RESOLUTION UPGRADE',{to:35,suf:'%'},'Contributed to a 35% faster average team resolution time.','scene-command','50% 20%',
   'Longer resolution cycles were impacting customer satisfaction and retention.',
   'Combined workflow optimization, targeted coaching, and proactive retention processes.',
-  'Improved average resolution time by 35% and reduced customer churn by 22 percentage points.']
+  'Improved average resolution time by 35% and reduced customer churn by 22%.']
 ];
 
 var VIDEOS=[
@@ -1574,7 +1578,7 @@ function renderJob(i,scrollToCard){
  $('#jobStage').innerHTML='<div class="job-stage"><div class="job-grid">'+
   '<div class="panel art in"><img class="a" src="'+imgSrc(x.img)+'" '+(journeyNear?'':'loading="lazy" ')+'alt="Comic scene for '+x.role+' at '+x.co+'" style="object-position:'+x.pos+'"><div class="tint" style="background:'+x.tint+'"></div><div class="vignette"></div><div class="dots"></div><span class="scene">SCENE 0'+(curJob+1)+'</span>'+
   '<div class="bub in'+(w[2].indexOf('right')===0?' r':'')+'" style="'+w[2]+'">'+w[1]+'</div><span class="sfx2 in" style="'+(w[2].indexOf('right')===0?'left':'right')+':12px;top:42px;--r:'+(curJob%2?'7':'-8')+'deg;font-size:clamp(30px,4.5vw,54px)">'+w[0]+'</span></div>'+
-  '<div class="panel info in"><div class="nar in">EXPERIENCE 0'+(curJob+1)+' &bull; '+x.loc+'</div><div class="co">'+x.co+'</div><h3>'+x.role+'</h3><div class="meta"><b>'+x.per+'</b><span>'+x.loc+'</span></div><p class="resp">'+x.sum+'</p>'+
+  '<div class="panel info in"><div class="nar in">EXPERIENCE 0'+(curJob+1)+' &bull; '+x.loc+'</div><div class="co">'+x.co+'</div><h3>'+x.role+'</h3><div class="meta"><b>'+x.per+'</b><span>'+x.loc+'</span>'+(x.client?'<span>'+x.client+'</span>':'')+'</div>'+(x.promo?'<div class="promo"><i aria-hidden="true">&#9650;</i> <span>'+x.promo+'</span></div>':'')+'<p class="resp">'+x.sum+'</p>'+
   '<ul class="ach" id="achList">'+x.ach.map(function(a,idx){return '<li class="'+(hasMore&&idx>=3?'extra':'')+'">'+a+'</li>'}).join('')+'</ul>'+
   (hasMore?'<button class="exp-toggle" id="expToggle" type="button" aria-expanded="false">'+(currentLanguage==='ar'?'+ عرض جميع الإنجازات ('+x.ach.length+')':'+ SHOW ALL '+x.ach.length+' ACHIEVEMENTS')+'</button>':'')+
   '<div class="job-nav"><button class="j-arrow" id="prevJob" type="button">'+(currentLanguage==='ar'?'→ السابق':'← PREV')+'</button><span class="j-count">'+(currentLanguage==='ar'?'الدور ':'ROLE ')+'0'+(curJob+1)+' / 0'+XP.length+'</span><button class="j-arrow" id="nextJob" type="button">'+(currentLanguage==='ar'?'التالي ←':'NEXT →')+'</button></div></div>'+
@@ -1634,7 +1638,7 @@ var SKILL_LINKS={
  'Generative AI':['cert'],'Prompt Engineering':['cert'],'AI-Assisted Workflow':['cert']
 };
 /* Optional [English, Arabic] line for a skill that has a role but no separate result */
-var SKILL_NOTES={'Avaya':['Used on the Kout Food Group account at Etisal International.','استخدمتها على حساب Kout Food Group داخل Etisal International.']};
+var SKILL_NOTES={'Avaya':['Used on the Kout Food Group account.','استخدمتها على حساب Kout Food Group.']};
 var curSkill='';
 function tr(s){return currentLanguage==='ar'?(AR_UI[s]||s):s}
 function renderSkillMap(){
@@ -2618,7 +2622,7 @@ var AR_UI={
  'YRS | Professional Experience':'سنوات من الخبرة المهنية','Churn Cut at KANZ':'خفض معدل فقد العملاء في KANZ','Agents Mentored':'موظفاً تم تدريبهم',
  'THE MAIN CHARACTER':'الشخصية الرئيسية','SCROLL TO OPEN THE STORY ↓':'انزل لبدء الحكاية ↓',
  'EVERY CHAPTER':'كل فصل','MADE ME':'جعلني','BETTER.':'أفضل.',
- 'Five roles across Kuwait, Saudi Arabia, and the UK. Select any chapter below to inspect the mission and results.':'خمس محطات مهنية بين الكويت والسعودية والمملكة المتحدة. اختر أي فصل لاستكشاف المسؤوليات والنتائج.',
+ 'Five roles serving customers in Kuwait, Saudi Arabia, and the UK. Select any chapter below to inspect the mission and results.':'خمس محطات مهنية في خدمة عملاء الكويت والسعودية والمملكة المتحدة. اختر أي فصل لاستكشاف المسؤوليات والنتائج.',
  'NEXT UP':'الفصل التالي','The exact toolkit, channels, and AI workflows behind these results.':'الأدوات والقنوات وسير العمل المدعوم بالذكاء الاصطناعي وراء هذه النتائج.','SEE SUPERPOWERS →':'استكشف المهارات ←',
  'THE SKILLS BEHIND':'المهارات وراء','THE':'هذه','RESULTS.':'النتائج.',
  'Every ability comes straight from my CV. Tap a skill to see where I used it and what came out of it.':'كل مهارة هنا مستمدة من خبرتي العملية. اضغط على أي مهارة لترى أين استخدمتها وما نتيجتها.',
@@ -2673,7 +2677,7 @@ Object.assign(AR_UI,{
  'Led customer experience across multiple product lines, balancing satisfaction, retention, and service quality.':'قدت تجربة العملاء عبر عدة خطوط منتجات، مع الموازنة بين رضا العملاء والاحتفاظ بهم وجودة الخدمة.',
  'Top-ranked agent and product expert delivering bilingual Arabic/English support at high volume.':'أحد أعلى الموظفين أداءً وخبير بالمنتجات، مع تقديم دعم ثنائي اللغة بالعربية والإنجليزية وبأحجام تواصل مرتفعة.',
  'Frontline omnichannel support for three e-commerce brands across nine communication channels.':'تقديم دعم مباشر متعدد القنوات لثلاث علامات تجارية في التجارة الإلكترونية عبر تسع قنوات تواصل.',
- 'Customer service across multiple restaurant brands, including Taco Bell, Burger King, and Applebee’s.':'تقديم خدمة العملاء لعدة علامات تجارية في قطاع المطاعم، منها Taco Bell وBurger King وApplebee’s.',
+ 'Outsourced customer service for Kout Food Group restaurant brands, including Taco Bell, Burger King, and Applebee’s.':'خدمة عملاء بنظام التعهيد لعلامات مطاعم Kout Food Group، منها Taco Bell وBurger King وApplebee’s.',
  'THE RETENTION CHALLENGE':'تحدي الاحتفاظ بالعملاء','THE TEAM BUILDER':'بناء الفريق','THE TOP PERFORMER':'الأداء الأعلى','HIGH-VOLUME OPS':'عمليات الدعم المكثف','DOCS UPGRADE':'تطوير التوثيق','RESOLUTION UPGRADE':'تسريع الحلول',
  'Reduced customer churn from 56% to 27% within 6 months at KANZ.':'خفض معدل فقد العملاء من 56% إلى 27% خلال 6 أشهر في KANZ.',
  'Mentored and supported 15+ remote customer service agents at TGC.':'تدريب ودعم أكثر من 15 موظف خدمة عملاء عن بُعد في TGC.',
@@ -2698,7 +2702,7 @@ Object.assign(AR_UI,{
  'Improved clarity by 40%, reducing information gaps and speeding up issue resolution.':'تحسين الوضوح بنسبة 40%، وتقليل فجوات المعلومات وتسريع حل المشكلات.',
  'Longer resolution cycles were impacting customer satisfaction and retention.':'كانت دورات الحل الطويلة تؤثر على رضا العملاء والاحتفاظ بهم.',
  'Combined workflow optimization, targeted coaching, and proactive retention processes.':'الجمع بين تحسين سير العمل والتدريب الموجه وعمليات الاحتفاظ الاستباقية.',
- 'Improved average resolution time by 35% and reduced customer churn by 22 percentage points.':'تحسين متوسط وقت الحل بنسبة 35% وخفض فقد العملاء بمقدار 22 نقطة مئوية.',
+ 'Improved average resolution time by 35% and reduced customer churn by 22%.':'تحسين متوسط وقت الحل بنسبة 35% وخفض فقد العملاء بنسبة 22%.',
  'Customer Engagement Fundamentals':'أساسيات تفاعل العملاء','Inbound Certified':'شهادة Inbound المعتمدة','Customer Success Advanced Concepts':'مفاهيم متقدمة في نجاح العملاء','Customer Experience (CX) for Business Success':'تجربة العملاء لنجاح الأعمال','Apply AI at Work - Pathway Completion Certificate':'شهادة إتمام مسار تطبيق الذكاء الاصطناعي في العمل',
  'IBM SkillsBuild':'IBM SkillsBuild','HubSpot Academy':'HubSpot Academy','CustomerSuccessU':'CustomerSuccessU','HP LIFE':'HP LIFE','OpenAI Academy':'OpenAI Academy',
  'Arabic':'العربية','Native':'اللغة الأم','English - B2':'الإنجليزية - B2','Upper-Intermediate':'فوق المتوسط',
@@ -2718,7 +2722,7 @@ Object.assign(AR_UI,{
  'Handled 50-100 customer escalations monthly, coordinating with internal teams to resolve issues and maintain service quality.':'التعامل مع 50 إلى 100 حالة تصعيد شهرياً، والتنسيق مع الفرق الداخلية لحل المشكلات والحفاظ على جودة الخدمة.',
  'Established structured daily communication and follow-up processes to identify disengaged subscribers, address cancellation risks, and strengthen customer relationships.':'إنشاء عمليات تواصل ومتابعة يومية منظمة لتحديد المشتركين منخفضي التفاعل ومعالجة مخاطر الإلغاء وتعزيز علاقات العملاء.',
  'Led customer experience operations across multiple product lines, focusing on customer satisfaction, retention, and service quality.':'قيادة عمليات تجربة العملاء عبر عدة خطوط منتجات، مع التركيز على رضا العملاء والاحتفاظ بهم وجودة الخدمة.',
- 'Reduced customer churn by 22 percentage points through targeted retention initiatives and structured customer engagement processes.':'خفض معدل فقد العملاء بمقدار 22 نقطة مئوية عبر مبادرات موجهة للاحتفاظ بالعملاء وعمليات منظمة لتعزيز التفاعل.',
+ 'Reduced customer churn by 22% through targeted retention initiatives and structured customer engagement processes.':'خفض معدل فقد العملاء بنسبة 22% عبر مبادرات موجهة للاحتفاظ بالعملاء وعمليات منظمة لتعزيز التفاعل.',
  'Improved product documentation clarity by 40% through cross-functional collaboration, reducing information gaps and supporting faster customer issue resolution.':'تحسين وضوح توثيق المنتجات بنسبة 40% من خلال التعاون بين الفرق، وتقليل فجوات المعلومات ودعم حل مشكلات العملاء بسرعة أكبر.',
  'Mentored and supported 15+ customer service agents, contributing to a 35% improvement in the team’s average resolution time through coaching, knowledge sharing, and performance guidance.':'تدريب ودعم أكثر من 15 موظفاً في خدمة العملاء، والمساهمة في تحسين متوسط وقت الحل للفريق بنسبة 35% من خلال التوجيه ومشاركة المعرفة ومتابعة الأداء.',
  'Ranked #1 among agents after resolving 30,836+ customer inquiries within 12 months across Agent and SME roles.':'تحقيق المركز الأول بين الموظفين بعد معالجة أكثر من 30,836 استفساراً خلال 12 شهراً في دوري الموظف والخبير المتخصص.',
@@ -2784,7 +2788,7 @@ Object.assign(AR_UI,{
  'Improved clarity by 40%, reducing information gaps and speeding up issue resolution.':'تحسين الوضوح بنسبة 40%، وتقليل فجوات المعلومات وتسريع حل المشكلات.',
  'Longer resolution cycles were impacting customer satisfaction and retention.':'كانت دورات الحل الطويلة تؤثر على رضا العملاء والاحتفاظ بهم.',
  'Combined workflow optimization, targeted coaching, and proactive retention processes.':'الجمع بين تحسين سير العمل والتدريب الموجه وعمليات الاحتفاظ الاستباقية.',
- 'Improved average resolution time by 35% and reduced customer churn by 22 percentage points.':'تحسين متوسط وقت الحل بنسبة 35% وخفض فقد العملاء بمقدار 22 نقطة مئوية.'
+ 'Improved average resolution time by 35% and reduced customer churn by 22%.':'تحسين متوسط وقت الحل بنسبة 35% وخفض فقد العملاء بنسبة 22%.'
 });
 Object.assign(AR_UI,{
  'Reduced handling time from 8 hours to 4.9 hours at TGC while maintaining 98% SLA and 88.6% FCR.':'خفض وقت المعالجة من 8 ساعات إلى 4.9 ساعات في TGC مع الحفاظ على التزام SLA بنسبة 98% وFCR بنسبة 88.6%.',
@@ -2846,9 +2850,11 @@ Object.assign(AR_UI,{
  'EXPERIENCE 02 • Saudi Arabia | Remote':'الخبرة 02 • السعودية | عن بُعد',
  'EXPERIENCE 03 • Saudi Arabia | Remote':'الخبرة 03 • السعودية | عن بُعد',
  'EXPERIENCE 04 • Saudi Arabia | Remote':'الخبرة 04 • السعودية | عن بُعد',
- 'EXPERIENCE 05 • Kuwait':'الخبرة 05 • الكويت',
+ 'EXPERIENCE 05 • Cairo, Egypt':'الخبرة 05 • القاهرة، مصر','Cairo, Egypt':'القاهرة، مصر','MARKETS SERVED':'أسواق خدمتها',
+ 'Client account: Kout Food Group, Kuwait':'حساب العميل: Kout Food Group، الكويت','Customer Service Representative':'ممثل خدمة عملاء','CS Representative':'ممثل خدمة عملاء',
+ 'Promoted from Subject Matter Expert':'ترقية من خبير متخصص','Promoted from Customer Service Agent':'ترقية من أخصائي خدمة عملاء',
  'Mentored 15+ agents':'تدريب أكثر من 15 موظفاً',
- '-22 pts churn':'خفض فقد العملاء 22 نقطة',
+ '-22% churn':'خفض فقد العملاء 22%',
  '+40% documentation clarity':'+40% وضوح التوثيق',
  '15+ agents mentored':'تدريب 15+ موظفاً',
  '35% faster resolution':'حل أسرع بنسبة 35%',
@@ -2931,14 +2937,14 @@ function getHiringPitch(ar){
  if(ar){
   return [
    'كريم العشري | قيادة نجاح وتجربة العملاء (متاح للعمل عن بُعد)',
-   'خبرة 5+ سنوات (بريطانيا، السعودية، الكويت) | خفض فقد العملاء من 56% إلى 27% خلال 6 أشهر (KANZ) | تدريب 15+ موظفاً (حل أسرع 35%) | 30,836+ استفساراً (المركز #1).',
+   'خبرة 5+ سنوات (أسواق بريطانيا والسعودية والكويت) | خفض فقد العملاء من 56% إلى 27% خلال 6 أشهر (KANZ) | تدريب 15+ موظفاً (حل أسرع 35%) | 30,836+ استفساراً (المركز #1).',
    'الأدوات: Zendesk, Avaya, DelightChat, WATI, Circle.so, CRM/SLA/CSAT/FCR, Generative AI | العربية (اللغة الأم)، الإنجليزية (B2).',
    'البورتفوليو: https://karim-alashry.github.io/ | واتساب: +20 105 095 6809 | البريد: Karimhatemalashry@gmail.com'
   ].join('\n');
  }
  return [
   'Karim Alashry | CS & CX Leadership (Open to Remote)',
-  '5+ yrs experience (UK, KSA, Kuwait) | Cut churn 56% -> 27% in 6 mos (KANZ) | Mentored 15+ agents (35% faster resolution) | 30,836+ inquiries (#1 agent).',
+  '5+ yrs experience (UK, KSA, Kuwait markets) | Cut churn 56% -> 27% in 6 mos (KANZ) | Mentored 15+ agents (35% faster resolution) | 30,836+ inquiries (#1 agent).',
   'Stack: Zendesk, Avaya, DelightChat, WATI, Circle.so, CRM/SLA/CSAT/FCR, Generative AI | Arabic (Native), English (B2).',
   'Portfolio: https://karim-alashry.github.io/ | WhatsApp: +20 105 095 6809 | Email: Karimhatemalashry@gmail.com'
  ].join('\n');
