@@ -860,6 +860,76 @@ footer{padding-bottom:96px}
   .car-track{margin-inline:-15px;padding-inline:15px;scroll-padding-inline:15px}
   .outro .tbc{-webkit-text-stroke-width:3px}
 }
+
+/* ================= PHASE 2: reader picker, skill map, playable cases ================= */
+#pick{position:relative;z-index:2;background:var(--black);border-block:3px solid var(--off);padding:26px 22px;scroll-margin-top:var(--nav-h)}
+.pk-in{max-width:var(--maxw);margin:0 auto}
+#pick h2{font-size:clamp(22px,2.6vw,34px);margin-bottom:14px}
+.pk-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pk-btns button{text-align:start;padding:12px 14px;border:3px solid var(--line);background:var(--indigo);transition:.15s}
+.pk-btns button:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.pk-btns [aria-pressed=true]{border-color:var(--off);background:var(--purple);box-shadow:5px 5px 0 var(--pink)}
+.pk-btns b{display:block;font:400 18px/1.2 var(--f-comic);letter-spacing:.08em;color:var(--amber)}
+.pk-btns span,.pk-skip{font-size:13.5px;color:var(--muted)}.pk-skip{margin-top:12px}
+.pk-route{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.pk-route > span{font:400 16px var(--f-comic);letter-spacing:.1em;color:var(--cyan)}
+.pk-route a{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;min-height:40px;background:var(--off);color:var(--black);font-weight:700;font-size:14px;text-decoration:none;box-shadow:3px 3px 0 var(--pink)}
+.pk-route a:hover{background:var(--amber)}.pk-route i{font:400 16px var(--f-comic);color:var(--crimson)}
+.pk-route button{padding:8px 10px;font-size:13px;color:var(--muted);text-decoration:underline}
+.on-route .cliff:not(.route-next){display:none}.route-next{border-color:var(--cyan)}
+
+.chip{cursor:pointer;text-align:start}
+.chip.rel{box-shadow:0 0 0 2px var(--black),0 0 0 4px var(--c)}
+.sk-map{margin-top:20px;padding:18px 20px;background:rgba(9,9,17,.75)}
+.sm-jobs{display:flex;align-items:stretch}
+.sm-jobs > i{flex:0 0 18px;align-self:center;height:3px;background:var(--line)}
+.sm-job{flex:1 1 0;min-width:0;padding:8px 10px;border:2px solid var(--line);text-align:start;opacity:.6;transition:.2s}
+.sm-job b,.sm-job span{display:block;overflow-wrap:anywhere}.sm-job b{font:800 14px var(--f-head)}.sm-job span{font-size:12.5px;color:var(--muted)}
+.sm-job:hover{opacity:1;border-color:var(--cyan)}
+.sm-job.lit{opacity:1;background:var(--amber);color:var(--black);border-color:var(--black);box-shadow:4px 4px 0 var(--pink)}.sm-job.lit span{color:var(--black)}
+.sm-hint{margin-top:12px;color:var(--muted);font-size:14.5px}
+.sk-map h3{margin:18px 0 8px;font-size:22px;color:var(--amber)}
+.sk-map ul{display:grid;gap:9px}.sk-map li{font-size:15px;line-height:1.5}.sk-map li b{color:var(--cyan)}
+.sm-cert{padding:4px 10px;background:var(--amber);color:var(--black);font:400 14px var(--f-comic);letter-spacing:.08em}
+
+.game{margin-top:24px;padding:20px 22px;background:linear-gradient(155deg,#1a2748,#0d0f22);scroll-margin-top:calc(var(--nav-h) + 10px)}
+.g-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:400 18px/1.25 var(--f-comic);letter-spacing:.08em;color:var(--amber);margin-bottom:14px}
+.g-top .g-count{direction:ltr}.g-top [tabindex]:focus{outline:none}
+.g-exit{flex:none;padding:6px 11px;border:2px solid var(--line);color:var(--off);font-size:14px}
+.g-exit:hover{border-color:var(--cyan)}
+.g-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g-case{display:flex;flex-direction:column;gap:8px;text-align:start;padding:18px;border:3px solid var(--off);background:var(--purple);box-shadow:5px 5px 0 var(--black);transition:.15s}
+.g-case:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pink)}
+.g-case small{color:var(--muted);font-size:13px}.g-case b{font:800 20px/1.15 var(--f-head)}
+.g-case span{margin-top:auto;align-self:flex-start;padding:3px 12px;background:var(--pink);color:var(--black);font:400 16px var(--f-comic);letter-spacing:.08em}
+.g-meters{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.g-m span{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.g-m i{display:block;height:14px;border:2px solid var(--off);background:var(--black);margin-top:4px}
+.g-m em{display:block;height:100%;background:var(--green);animation:gfill .5s ease}.g-m.risk em{background:var(--pink)}
+@keyframes gfill{from{opacity:.3}}
+.g-chat{display:flex;align-items:flex-start;gap:12px}
+.g-face{font-size:44px;line-height:1.1}
+.g-chat p{background:var(--off);color:var(--black);font-weight:700;border-radius:18px;padding:12px 16px;max-width:60ch}
+.g-ask{margin:18px 0 10px;font:700 18px/1.35 var(--f-head)}
+.g-opts{display:grid;gap:10px}
+.g-opt{text-align:start;padding:12px 16px;min-height:48px;border:2px solid var(--off);background:rgba(9,9,17,.6);font-weight:500;line-height:1.4;transition:.15s}
+.g-opt:hover:not(:disabled){background:var(--off);color:var(--black)}
+.g-opt:disabled{cursor:default;color:var(--muted);border-color:var(--line)}
+.g-opt.best{border-color:var(--green);color:var(--off)}
+.g-opt.me{color:var(--black);background:var(--amber)}.g-opt.me.s2{background:var(--green)}.g-opt.me.s0{background:var(--pink)}
+.g-fb{margin-top:14px;padding:12px 16px;border:2px solid var(--amber);background:rgba(9,9,17,.7)}
+.g-fb.s2{border-color:var(--green)}.g-fb.s0{border-color:var(--pink)}
+.g-fb b,.g-real b{font:400 18px var(--f-comic);letter-spacing:.08em;color:var(--amber)}
+.g-real{margin-top:14px;padding:14px 18px;background:var(--off);color:var(--black);border:3px solid var(--black);box-shadow:5px 5px 0 var(--violet)}
+.g-real b{color:var(--crimson)}
+.g-next{margin-top:16px}
+.g-end{margin-top:20px;padding:18px;border:3px solid var(--green);outline:none}.g-end p{margin:8px 0 14px}
+.g-note{margin-top:16px;font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){
+  .pk-btns{grid-template-columns:1fr 1fr;gap:10px}#pick{padding:22px 15px}
+  .g-cases{grid-template-columns:1fr}.game{padding:16px}
+  .sm-jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.sm-jobs > i{display:none}
+}
 </style>
 </head>
 <body>
@@ -886,12 +956,12 @@ footer{padding-bottom:96px}
 <div id="hud" role="navigation" aria-label="Chapter progress and quick jump">
   <div class="hud-tip" id="hudTip" aria-hidden="true"></div>
   <div class="h1" id="hudChap">THE COVER</div>
-  <div class="h2" id="hudPage">PAGE 01 / 10</div>
+  <div class="h2" id="hudPage">PAGE 01 / 11</div>
   <div class="ticks" id="hudTicks"></div>
 </div>
 
 <nav id="dock" aria-label="Quick chapters">
-  <div class="dk-top" aria-hidden="true"><span id="dkChap">THE COVER</span><span id="dkPage">01 / 10</span></div>
+  <div class="dk-top" aria-hidden="true"><span id="dkChap">THE COVER</span><span id="dkPage">01 / 11</span></div>
   <div class="dk-bar" aria-hidden="true"><i id="dkFill"></i></div>
   <div class="dk-items">
     <a href="#home" data-s="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a>
@@ -917,7 +987,7 @@ footer{padding-bottom:96px}
         <div class="ribbon">THE STORY BEHIND THE CHARACTER</div>
         <p class="prof">Customer Experience &amp; Customer Success Professional</p>
         <div class="cta">
-          <a class="btn primary" href="#journey">EXPLORE MY STORY</a>
+          <a class="btn primary" href="#pick">EXPLORE MY STORY</a>
           <a class="btn ghost" href="Karim_Alashry_CV.pdf" download="Karim_Alashry_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>DOWNLOAD MY CV</a>
         </div>
         <div class="quick-ct" aria-label="Quick contact links">
@@ -954,9 +1024,12 @@ footer{padding-bottom:96px}
         <span class="sfx-pop" id="sfx" aria-hidden="true">POW!</span>
       </div>
     </div>
-    <a class="open-cue" href="#journey">SCROLL TO OPEN THE STORY &darr;</a>
+    <a class="open-cue" href="#pick">SCROLL TO OPEN THE STORY &darr;</a>
   </div>
 </section>
+
+<!-- READER PICKER: suggests a reading route, never blocks the page -->
+<div id="pick" data-own-lang aria-live="polite"></div>
 
 <!-- PAGE 02: CHAPTER 01 INTERACTIVE JOURNEY -->
 <section class="pg" id="journey" data-nav="journey" data-scene="#0e1a3d" data-chap="CHAPTER 01 - THE JOURNEY" aria-labelledby="h-journey">
@@ -988,9 +1061,10 @@ footer{padding-bottom:96px}
         <div class="nar rv" style="--d:0">CHAPTER 02</div>
         <h2 class="big-title hl" id="h-skills" style="margin-top:14px">THE SKILLS BEHIND<br>THE <em>RESULTS.</em></h2>
       </div>
-      <p class="sub rv" style="--d:.1;margin:0">Every ability comes straight from my CV. Hover or tap a skill to power it up.</p>
+      <p class="sub rv" style="--d:.1;margin:0">Every ability comes straight from my CV. Tap a skill to see where I used it and what came out of it.</p>
     </div>
     <div class="skill-grid" id="skillGrid"></div>
+    <div class="panel sk-map" id="skillMap" data-own-lang aria-live="polite"></div>
     <a class="cliff rv" href="#missions" style="--d:.12">
       <span class="cl-tag">NEXT UP</span>
       <span class="cl-txt">Drag the impact slider and flip the 6 mission cards to see how the numbers were achieved.</span>
@@ -1068,6 +1142,22 @@ footer{padding-bottom:96px}
 
     <div class="mi-grid" id="missionsGrid"></div>
     <p class="mi-note">These are career achievements from my roles at KANZ and TGC, not independent client projects.</p>
+    <a class="cliff rv" href="#rescue" style="--d:.12">
+      <span class="cl-tag">YOUR TURN</span>
+      <span class="cl-txt">You have seen the numbers. Now try three real customer cases yourself.</span>
+      <span class="cl-go">SAVE THE CUSTOMER &rarr;</span>
+    </a>
+    <span class="pgno" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- PAGE 05: SAVE THE CUSTOMER (playable cases) -->
+<section class="pg" id="rescue" data-nav="missions" data-scene="#10233a" data-chap="CHAPTER 03 - SAVE THE CUSTOMER" aria-labelledby="h-rescue">
+  <div class="sheet">
+    <div class="nar rv" style="--d:0">YOUR TURN</div>
+    <h2 class="big-title hl" id="h-rescue" style="margin-top:14px">SAVE THE<br><em>CUSTOMER.</em></h2>
+    <p class="sub rv" style="--d:.1">Three cases based on situations I really handled. Pick a reply, watch the customer react, then see what I did.</p>
+    <div class="panel game" id="game" data-own-lang></div>
     <a class="cliff rv" href="#education" style="--d:.12">
       <span class="cl-tag">NEXT UP</span>
       <span class="cl-txt">Academic background, languages, and 5 verified certificates you can inspect right here.</span>
@@ -1077,7 +1167,7 @@ footer{padding-bottom:96px}
   </div>
 </section>
 
-<!-- PAGE 05: EDUCATION & LANGUAGES -->
+<!-- PAGE 06: EDUCATION & LANGUAGES -->
 <section class="pg" id="education" data-nav="education" data-scene="#0f1a3c" data-chap="CHAPTER 04 - EDUCATION" aria-labelledby="h-edu">
   <div class="sheet">
     <div class="nar rv" style="--d:0">CHAPTER 04</div>
@@ -1218,7 +1308,8 @@ footer{padding-bottom:96px}
           <li><div class="c-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Location</small><span>Giza, Egypt (Open to Remote)</span></div></div></li>
         </ul>
         <div class="cta rv" style="--d:.18">
-          <a class="btn primary" href="Karim_Alashry_CV.pdf" download="Karim_Alashry_CV.pdf">DOWNLOAD MY CV</a>
+          <a class="btn primary" id="roleCta" data-own-lang href="https://wa.me/201050956809" target="_blank" rel="noopener noreferrer">WHATSAPP ME</a>
+          <a class="btn amber" href="Karim_Alashry_CV.pdf" download="Karim_Alashry_CV.pdf">DOWNLOAD MY CV</a>
           <a class="btn ghost" href="mailto:Karimhatemalashry@gmail.com">SAY HELLO</a>
         </div>
       </div>
@@ -1521,14 +1612,63 @@ new IntersectionObserver(function(es,o){
 /* ================= RENDER SKILLS ================= */
 $('#skillGrid').innerHTML=['cs','ops','tools','ai'].map(function(c,i){
  return '<div class="panel sk" data-cat="'+c+'" style="--d:'+(i*.05)+';--dx:'+(i%2?'20px':'-20px')+'"><div class="ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[c]+'</svg>'+CATS[c][0].replace(/&/g,'&amp;')+'</div><div class="chips">'+
-  CATS[c][1].map(function(s,j){return '<span class="chip'+(c==='tools'?' exact':'')+'" style="--k:'+j+'">'+s.replace(/&/g,'&amp;')+'</span>'}).join('')+'</div></div>';
+  CATS[c][1].map(function(s,j){return '<button type="button" class="chip'+(c==='tools'?' exact':'')+'" data-skill="'+s.replace(/&/g,'&amp;')+'" aria-pressed="false" style="--k:'+j+'">'+s.replace(/&/g,'&amp;')+'</button>'}).join('')+'</div></div>';
 }).join('');
 
+/* ================= SKILL MAP: skill -> where it was used -> result =================
+   Each link is [job index in XP, achievement index in that job], so the text always comes from the CV data.
+   'case' = playable case, 'cert' = OpenAI certificate, [job] alone = used there, no separate result listed. */
+var SKILL_LINKS={
+ 'Customer Success Management':[[0,1]],'Customer Experience (CX)':[[1,0]],'Customer Lifecycle Management':[[0,2],[0,0]],
+ 'Customer Retention':[[0,0],[1,1]],'Churn Reduction':[[0,0],[1,1]],'Customer Engagement':[[0,4],[1,1]],
+ 'CRM':[[2,5],[4,0]],'CSAT':[[2,1],[3,2]],'FCR':[[2,3],[3,1]],'Customer Journey Management':[[0,2]],
+ 'Omnichannel Customer Support':[[3,0]],'Customer Service Operations':[[1,0],[0,1]],
+ 'Complaint & Escalation Management':[[0,3],[3,3],[4,0]],'Technical Troubleshooting':['case'],
+ 'Ticket Management':[[2,4],[3,3]],'SLA Management':[[2,4]],'Support Team Leadership':[[1,3]],
+ 'Agent Coaching & Training':[[1,3],[4,1]],'Workflow Design & Optimization':[[2,2],[0,0]],
+ 'Performance Monitoring & KPI Reporting':[[1,3]],
+ 'Zendesk':[[2,4],[3,3]],'Circle.so':[[0],'case'],
+ 'WhatsApp Business':[[3,0]],'Live Chat':[[3,0]],'Email Support':[[3,0]],'Instagram Support':[[3,0]],
+ 'Facebook Support':[[3,0]],'TikTok Support':[[3,0]],'Snapchat Support':[[3,0]],
+ 'Generative AI':['cert'],'Prompt Engineering':['cert'],'AI-Assisted Workflow':['cert']
+};
+var curSkill='';
+function tr(s){return currentLanguage==='ar'?(AR_UI[s]||s):s}
+function renderSkillMap(){
+ var ar=currentLanguage==='ar',links=SKILL_LINKS[curSkill]||[],jobs={},box=$('#skillMap');
+ links.forEach(function(l){if(l.length&&typeof l!=='string')jobs[l[0]]=true});
+ $$('#skillGrid .chip').forEach(function(c){
+  var on=c.dataset.skill===curSkill;
+  c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);
+  c.classList.toggle('rel',!on&&!!curSkill&&(SKILL_LINKS[c.dataset.skill]||[]).some(function(l){return links.some(function(m){return String(l)===String(m)})}));
+ });
+ var h='<div class="sm-jobs">'+XP.map(function(x,i){
+  return '<button type="button" class="sm-job'+(jobs[i]?' lit':'')+'" data-job="'+i+'"><b>'+x.tabCo+'</b><span>'+tr(x.short)+'</span></button>';
+ }).reverse().join('<i aria-hidden="true"></i>')+'</div>';
+ if(!curSkill)h+='<p class="sm-hint">'+(ar?'اختر مهارة من الأعلى لتضيء الوظائف التي استخدمتها فيها.':'Pick a skill above to light up the roles where I used it.')+'</p>';
+ else{
+  h+='<h3>'+tr(curSkill).replace(/&/g,'&amp;')+'</h3><ul>';
+  links.forEach(function(l){
+   if(l==='case')h+='<li><a href="#rescue">'+(ar?'جرّب حالات حقيقية من شغلي في لعبة «أنقذ العميل» ←':'Try real cases from my work in Save the Customer →')+'</a></li>';
+   else if(l==='cert')h+='<li><b>'+tr(CERTS[4][0])+'</b> '+CERTS[4][1]+' <button type="button" class="sm-cert">'+(ar?'عرض الشهادة':'VIEW CERTIFICATE')+'</button></li>';
+   else h+='<li><b>'+XP[l[0]].tabCo+' / '+tr(XP[l[0]].short)+'</b> '+(l.length>1?tr(XP[l[0]].ach[l[1]]):(ar?'منصة عملت عليها في هذا الدور.':'A platform I worked with in this role.'))+'</li>';
+  });
+  if(!links.length)h+='<li>'+(ar?'ضمن أدواتي في السيرة الذاتية. ':'Part of the toolkit on my CV. ')+'<a href="#contact">'+(ar?'اسألني عنها ←':'Ask me about it →')+'</a></li>';
+  h+='</ul>';
+ }
+ box.innerHTML=h;
+}
 $('#skillGrid').addEventListener('click',function(e){
  var c=e.target.closest('.chip');if(!c)return;
- var was=c.classList.contains('on');
- $$('.chip.on',this).forEach(function(x){x.classList.remove('on')});
- c.classList.toggle('on',!was);
+ curSkill=curSkill===c.dataset.skill?'':c.dataset.skill;
+ renderSkillMap();
+ if(curSkill)trackEvent('skill_map_open',{skill:curSkill});
+});
+$('#skillMap').addEventListener('click',function(e){
+ var j=e.target.closest('.sm-job');
+ if(j){if(window.lockBuddyNav)window.lockBuddyNav(1200);renderJob(+j.dataset.job,false);$('#jobTabs').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+ else if(e.target.closest('.sm-cert'))openLb(4,'cert');
+ else if(e.target.closest('a')&&window.lockBuddyNav)window.lockBuddyNav(1200);
 });
 
 /* ================= LIVE TRANSFORMATION SCRUBBER (IMPACT SIMULATOR) ================= */
@@ -1780,6 +1920,7 @@ var CHAP_AR={
  'CHAPTER 01 - THE JOURNEY':'الفصل 01 - الرحلة',
  'CHAPTER 02 - THE SKILLS':'الفصل 02 - المهارات',
  'CHAPTER 03 - THE MISSIONS':'الفصل 03 - الإنجازات',
+ 'CHAPTER 03 - SAVE THE CUSTOMER':'الفصل 03 - أنقذ العميل',
  'CHAPTER 04 - EDUCATION':'الفصل 04 - التعليم',
  'CHAPTER 04 - CERTIFICATIONS':'الفصل 04 - الشهادات',
  'CHAPTER 05 - CREATIVE UNIVERSE':'الفصل 05 - العالم الإبداعي',
@@ -2008,6 +2149,7 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
   journey:[['CHAPTER 01','Five roles across Kuwait, Saudi Arabia, and the UK. Click any tab to jump between chapters.','journey'],['الفصل 01','هنا الرحلة الحقيقية! خمس محطات ما بين الكويت والسعودية وبريطانيا. قلّب بين الشركات فوق وشوف كل فصل عملنا فيه إيه.','journey']],
   superpowers:[['CHAPTER 02','Every skill here comes straight from my CV. Hover over any badge to power it up.','skills'],['الفصل 02','نيجي بقى للترسانة! دي كل المهارات والأدوات اللي طلعت بيها النتايج دي. عدّي عليها وشوف بنفسك.','skills']],
   missions:[['CHAPTER 03','Drag the before-and-after slider, and tap the six mission cards to see how the numbers happened.','missions'],['الفصل 03','اممم... كفاية كلام، خلينا في الأرقام! حرّك الشريط ده وشوف الفرق قبل وبعد، اقلب الكروت الستة عشان تشوف الكواليس!','missions']],
+  rescue:[['YOUR TURN!','Your turn! Three real cases. Pick the reply that keeps the customer.',null],['دورك!','دورك بقى! تلات مواقف حقيقية، اختار الرد اللي يخلي العميل يكمّل معانا.',null]],
   education:[['CHAPTER 04','Sociology degree, native Arabic, and B2 English. Solid foundation.','education'],['الفصل 04','هتقولي إيه علاقة علم الاجتماع بالشغل؟ ده اللي خلاني أفهم العميل قبل ما يتكلم! ومعاه عربي، وإنجليزي مستوى B2.','education']],
   certifications:[['CREDENTIALS','Five verified certificates. Hit View Certificate to inspect any of them full size.','certs'],['الشهادات','وكله بالورقة والقلم! خمس شهادات معتمدة، اضغط على أي شهادة فيهم هتفتحلك كاملة قدامك فوراً.','certs']],
   creative:[['PLOT TWIST!','Plot twist! This is my voice-over side. Hit play for a quick preview.','creative'],['مفاجأة!','استنى استنى... هنا القصة بدأت تقلب! ده الجانب الإبداعي. دوس تشغيل واسمع بنفسك!','creative']],
@@ -2021,7 +2163,7 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInt
  ];
 
  function getVoiceKeyForSection(id){
-  return ({home:'home',journey:'journey',superpowers:'skills',missions:'missions',education:'education',certifications:'certs',creative:'creative',lens:'lens',universe:'universe',contact:'contact'})[id]||'home';
+  return ({home:'home',journey:'journey',superpowers:'skills',missions:'missions',rescue:'missions',education:'education',certifications:'certs',creative:'creative',lens:'lens',universe:'universe',contact:'contact'})[id]||'home';
  }
 
  var voiceEl=new Audio();
@@ -2456,6 +2598,9 @@ window.addEventListener('resize',function(){if(window.innerWidth>=900){closeMobi
 
 /* ================= BILINGUAL UI ================= */
 var AR_UI={
+ 'YOUR TURN':'دورك الآن','SAVE THE':'أنقذ','CUSTOMER.':'العميل.','SAVE THE CUSTOMER →':'أنقذ العميل ←',
+ 'You have seen the numbers. Now try three real customer cases yourself.':'رأيت الأرقام. الآن جرّب بنفسك ثلاث حالات حقيقية مع العملاء.',
+ 'Three cases based on situations I really handled. Pick a reply, watch the customer react, then see what I did.':'ثلاث حالات مبنية على مواقف تعاملت معها فعلاً. اختر ردك، وشاهد رد فعل العميل، ثم اعرف ماذا فعلت أنا.',
  'Creative':'الإبداع','OPEN ON YOUTUBE →':'افتح على YouTube ←',
  'Home':'الرئيسية','Journey':'الرحلة','Superpowers':'المهارات','Missions':'الإنجازات','Education':'التعليم','Creative Side':'الجانب الإبداعي','Contact':'تواصل',
  'OPEN TO REMOTE ROLES • CS & CX LEADERSHIP':'متاح للفرص عن بُعد • قيادة خدمة وتجربة العملاء',
@@ -2469,7 +2614,7 @@ var AR_UI={
  'Five roles across Kuwait, Saudi Arabia, and the UK. Select any chapter below to inspect the mission and results.':'خمس محطات مهنية بين الكويت والسعودية والمملكة المتحدة. اختر أي فصل لاستكشاف المسؤوليات والنتائج.',
  'NEXT UP':'الفصل التالي','The exact toolkit, channels, and AI workflows behind these results.':'الأدوات والقنوات وسير العمل المدعوم بالذكاء الاصطناعي وراء هذه النتائج.','SEE SUPERPOWERS →':'استكشف المهارات ←',
  'THE SKILLS BEHIND':'المهارات وراء','THE':'هذه','RESULTS.':'النتائج.',
- 'Every ability comes straight from my CV. Hover or tap a skill to power it up.':'كل مهارة هنا مستمدة من خبرتي العملية. مرّر أو اضغط على أي مهارة لتفعيلها.',
+ 'Every ability comes straight from my CV. Tap a skill to see where I used it and what came out of it.':'كل مهارة هنا مستمدة من خبرتي العملية. اضغط على أي مهارة لترى أين استخدمتها وما نتيجتها.',
  'The exact toolkit, channels, and AI workflows behind these results.':'الأدوات والقنوات وسير العمل المدعوم بالذكاء الاصطناعي وراء هذه النتائج.',
  'THE WORK SPEAKS':'النتائج تتحدث','FOR':'عن','ITSELF.':'نفسها.',
  'Slide to compare before vs. after, then tap any mission card below to reveal the Challenge, Action, and Result.':'حرّك الشريط للمقارنة بين الوضع قبل وبعد، ثم اقلب أي بطاقة لاستكشاف التحدي والإجراء والنتيجة.',
@@ -2729,7 +2874,7 @@ Object.assign(AR_UI,{
 function translateStatic(){
  var root=document.body,walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),node;
  while((node=walker.nextNode())){
-  if(node.parentElement&&(node.parentElement.closest('#buddy')||node.parentElement.closest('#player')||node.parentElement.closest('#langToggle')||node.parentElement.closest('#hud')||node.parentElement.closest('.dk-top')||node.parentElement.closest('#baStage')||node.parentElement.closest('#baSummary')||node.parentElement.closest('#briefModal')))continue;
+  if(node.parentElement&&(node.parentElement.closest('#buddy')||node.parentElement.closest('#player')||node.parentElement.closest('#langToggle')||node.parentElement.closest('#hud')||node.parentElement.closest('.dk-top')||node.parentElement.closest('[data-own-lang]')||node.parentElement.closest('#baStage')||node.parentElement.closest('#baSummary')||node.parentElement.closest('#briefModal')))continue;
   if(!node.__enText)node.__enText=node.nodeValue;
   var original=node.__enText.trim();
   if(!original)continue;
@@ -2765,6 +2910,7 @@ function setLanguage(l,fromUser){
  renderJob(curJob,false);
  updateMissionCounter();
  updateBaUI(baRange.value);
+ renderSkillMap();renderGame();renderReader();
  if(typeof renderBrief==='function')renderBrief();
  translateStatic();
  if(typeof ui==='function')ui();
@@ -2882,6 +3028,130 @@ $('#briefCoverBtn').addEventListener('click',openBrief);
 briefClose.addEventListener('click',closeBrief);
 briefModal.addEventListener('click',function(e){if(e.target===briefModal)closeBrief()});
 document.addEventListener('keydown',function(e){if(briefModal.classList.contains('open')&&e.key==='Escape')closeBrief()});
+/* ================= SAVE THE CUSTOMER (playable cases) =================
+   Text is [English, Arabic]. Option score: 2 = best, 1 = partial, 0 = loses trust. */
+var CASES=[
+ {k:['CASE 01','الحالة 01'],n:['THE WRONG CURRENCY','العملة الغلط'],w:['Subscription platform','منصة اشتراكات'],
+  q:['I live in Egypt. Why is the price in dollars? I was told I could pay in pounds. Fix it or I am out.','أنا عايش في مصر، ليه السعر ظاهر بالدولار؟ قالولي أقدر أدفع بالجنيه. حلّوها يا إما هلغي.'],
+  s:[
+   {t:['What is your first move?','إيه أول خطوة؟'],o:[
+    [0,['"That is the price at checkout. You can pay in dollars."','«ده السعر الظاهر، ممكن تدفع بالدولار.»'],['The customer asked for help and got a wall.','العميل طلب مساعدة ولقى حيطة قدامه.']],
+    [2,['Open a test account and go through the checkout myself.','أفتح حساب تجريبي وأجرّب خطوات الدفع بنفسي.'],['Now you see exactly what the customer sees.','كده بقيت شايف بالظبط اللي العميل شايفه.']],
+    [1,['"I will pass it to engineering. Please wait."','«هحوّلها للمهندسين، استنى شوية.»'],['Honest, but the customer still cannot pay.','رد صادق، بس العميل لسه مش عارف يدفع.']]]},
+   {t:['Your test shows it: people can pay before their country is set. Now what?','التجربة كشفت السبب: ممكن الدفع قبل تحديد الدولة. هتعمل إيه؟'],o:[
+    [1,['Share a workaround with this customer and close the ticket.','أدّي العميل حل مؤقت وأقفل التذكرة.'],['This customer is happy. The next one hits the same problem.','العميل ده اتحل موضوعه، بس اللي بعده هيقع في نفس المشكلة.']],
+    [0,['"Please try again later."','«جرّب تاني بعدين.»'],['Later will show the same price in dollars.','بعدين هيظهر نفس السعر بالدولار.']],
+    [2,['Guide them to set the country before paying, and report the cause to engineering.','أوجّهه يحدد دولته قبل الدفع، وأبلّغ المهندسين بالسبب.'],['The customer can pay today, and the root cause gets fixed.','العميل يقدر يدفع دلوقتي، وأصل المشكلة هيتحل.']]]}],
+  r:['I created a test account and tried every login and payment path until I found a quick workaround: create the account, log in, set the country, then pay. I reported it to the engineers, and they fixed it at the root.','أنشأت حساباً تجريبياً وجرّبت كل طرق الدخول والدفع حتى وصلت لحل مؤقت سريع: إنشاء الحساب، تسجيل الدخول، تحديد الدولة، ثم الدفع. وأبلغت المهندسين فتم حل المشكلة جذرياً.']},
+ {k:['CASE 02','الحالة 02'],n:['LOCKED OUT AGAIN','مش عارف أدخل'],w:['Subscription platform','منصة اشتراكات'],
+  q:['I cannot log in. Again! I am paying for something I cannot even open.','مش عارف أسجل دخول، تاني! أنا بدفع في حاجة مش عارف أفتحها أصلاً.'],
+  s:[
+   {t:['How do you open the conversation?','هتبدأ الكلام إزاي؟'],o:[
+    [2,['Apologize, ask what they see on screen, and check if it is the account or the platform.','أعتذر، وأسأله إيه اللي ظاهر قدامه، وأشوف المشكلة من الحساب ولا من المنصة.'],['They feel heard, and you know where to look.','العميل حس إنك سامعه، وإنت عرفت تدوّر فين.']],
+    [1,['Send the "reset your password" article.','أبعتله مقال «إعادة تعيين كلمة السر».'],['Useful sometimes, but the password was never the problem.','ساعات بيفيد، بس المشكلة ماكانتش في كلمة السر.']],
+    [0,['"It works fine on our side."','«شغالة عندنا عادي.»'],['Now they are locked out and not believed.','كده العميل مش عارف يدخل، وكمان محدش مصدّقه.']]]},
+   {t:['The account is fine. The platform itself has access trouble. Next?','الحساب سليم، والمشكلة من المنصة نفسها. وبعدين؟'],o:[
+    [0,['"There is nothing we can do."','«مفيش حاجة نقدر نعملها.»'],['That is the sentence people cancel on.','دي الجملة اللي الناس بتلغي بعدها.']],
+    [2,['Walk them through another way in, step by step.','أمشي معاه خطوة بخطوة في طريقة تانية للدخول.'],['They get in, and they know you stayed with them.','العميل دخل، وعارف إنك فضلت معاه للآخر.']],
+    [1,['Explain the platform has an issue and ask them to wait.','أشرحله إن المنصة فيها مشكلة وأطلب منه يستنى.'],['Clear and honest, but they are still locked out.','كلام واضح وصادق، بس العميل لسه بره.']]]}],
+  r:['The platform had recurring login trouble, so I explained workarounds to customers, such as how to use a VPN, so they could log in.','كانت المنصة تعاني من مشاكل متكررة في تسجيل الدخول، فكنت أشرح للعملاء حلولاً بديلة، مثل طريقة استخدام VPN، حتى يتمكنوا من الدخول.']},
+ {k:['CASE 03','الحالة 03'],n:['THE DEAD RETURN BUTTON','زرار الإرجاع واقف'],w:['E-commerce','تجارة إلكترونية'],
+  q:['First my order did not show up. Now it does, but the return button does nothing. I just want to return it!','الأول الأوردر ماكانش ظاهر، ودلوقتي ظاهر بس زرار الإرجاع مش شغال. أنا عايز أرجّعه وخلاص!'],
+  s:[
+   {t:['What do you do for this customer?','هتعمل إيه للعميل ده؟'],o:[
+    [1,['Ask for a screenshot and suggest another browser.','أطلب صورة للشاشة وأقترح متصفح تاني.'],['Reasonable, but it is more work for someone already tired of trying.','منطقي، بس ده مجهود زيادة على حد زهق من المحاولة.']],
+    [0,['"Returns are self-service only."','«الإرجاع من الموقع بس.»'],['The self-service is the thing that is broken.','ما هو الموقع نفسه هو اللي فيه المشكلة.']],
+    [2,['File the return for them manually.','أقدّم طلب الإرجاع بدله يدوياً.'],['Their problem is over in one message.','مشكلة العميل خلصت في رسالة واحدة.']]]},
+   {t:['More customers report the same thing. Now what?','عملاء أكتر بيشتكوا من نفس المشكلة. هتعمل إيه؟'],o:[
+    [2,['Keep filing returns manually, count the cases, and send the technical team a report.','أكمّل تقديم الطلبات يدوياً، وأحصر عدد الحالات، وأبعت تقرير للفريق التقني.'],['Customers are covered, and the fix has evidence behind it.','العملاء متغطيين، والفريق التقني معاه دليل يشتغل عليه.']],
+    [1,['Keep solving them one by one.','أفضل أحلّهم واحد واحد.'],['Kind to each customer, but the cause stays.','كويس لكل عميل، بس السبب لسه موجود.']],
+    [0,['Wait for the technical team to notice.','أستنى الفريق التقني ياخد باله.'],['Nobody fixes what nobody reported.','محدش بيصلّح حاجة محدش بلّغ عنها.']]]}],
+  r:['I submitted return requests manually for each customer through customer service. The issue and the number of cases went to the platform\'s technical team in a report.','كنت أقدّم طلب إرجاع يدوياً لكل عميل عبر خدمة العملاء، وتم إعداد تقرير بالمشكلة وعدد الحالات وإرساله للفريق التقني للمنصة.']}
+];
+var G={c:-1,s:0,pick:-1,sat:40,risk:65,order:null,done:{},pts:0};
+function gl(a){return a[currentLanguage==='ar'?1:0]}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function waLink(m){return 'https://wa.me/201050956809?text='+encodeURIComponent(m)}
+function renderGame(focusSel){
+ var box=$('#game'),h='',doneN=Object.keys(G.done).length;
+ if(G.c<0){
+  h='<div class="g-top"><span>'+gl(['CHOOSE A CASE','اختر حالة'])+'</span><span class="g-count">'+doneN+' / '+CASES.length+'</span></div><div class="g-cases">'+
+   CASES.map(function(c,i){var d=G.done[i];return '<button type="button" class="g-case" data-case="'+i+'"><small>'+gl(c.k)+' &middot; '+gl(c.w)+'</small><b>'+gl(c.n)+'</b><span>'+(d===undefined?gl(['PLAY','ابدأ']):(d>=3?gl(['SOLVED','اتحلت']):gl(['PLAYED','اتلعبت']))+' '+d+'/4 &middot; '+gl(['REPLAY','إعادة']))+'</span></button>'}).join('')+'</div>';
+  if(doneN===CASES.length){
+   var tot=Object.keys(G.done).reduce(function(a,k){return a+G.done[k]},0);
+   h+='<div class="g-end" tabindex="-1"><h3>'+(tot>=10?gl(['YOU THINK LIKE A CX LEAD','تفكيرك تفكير قائد CX']):tot>=6?gl(['GOOD INSTINCTS','عندك حس كويس']):gl(['TOUGH CUSTOMERS!','عملاء صعبين!']))+' ('+tot+'/12)</h3><p>'+gl(['Solve it for the customer, then fix the cause. That is how I work.','أحل المشكلة للعميل، وبعدها أعالج السبب. دي طريقتي في الشغل.'])+'</p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+waLink(gl(['Hi Karim, I just finished Save the Customer on your site and would like to talk.','أهلاً كريم، خلّصت لعبة أنقذ العميل على موقعك وحابب أتكلم معاك.']))+'">'+gl(['TALK TO KARIM','كلّم كريم'])+'</a></div>';
+  }
+ }else{
+  var c=CASES[G.c],st=c.s[G.s],picked=G.pick>=0?st.o[G.pick]:null,last=G.s===c.s.length-1;
+  var face=G.sat>=75?'😊':G.sat>=50?'🙂':G.sat>=30?'😠':'🤬';
+  h='<div class="g-top"><span tabindex="-1" id="gHead">'+gl(c.k)+' &middot; '+gl(c.n)+' &middot; '+gl(['STEP','خطوة'])+' '+(G.s+1)+'/2</span><button type="button" class="g-exit" data-exit>'+gl(['ALL CASES','كل الحالات'])+'</button></div>'+
+   '<div class="g-meters"><div class="g-m sat"><span>'+gl(['SATISFACTION','رضا العميل'])+' <b>'+G.sat+'%</b></span><i><em style="width:'+G.sat+'%"></em></i></div><div class="g-m risk"><span>'+gl(['CANCEL RISK','خطر الإلغاء'])+' <b>'+G.risk+'%</b></span><i><em style="width:'+G.risk+'%"></em></i></div></div>'+
+   '<div class="g-chat"><span class="g-face" aria-hidden="true">'+face+'</span><p>'+gl(c.q)+'</p></div>'+
+   '<p class="g-ask">'+gl(st.t)+'</p><div class="g-opts">'+G.order.map(function(i){var o=st.o[i];return '<button type="button" class="g-opt'+(picked?(i===G.pick?' me s'+o[0]:'')+(o[0]===2?' best':''):'')+'" data-opt="'+i+'"'+(picked?' disabled':'')+'>'+esc(gl(o[1]))+'</button>'}).join('')+'</div>';
+  if(picked){
+   h+='<div class="g-fb s'+picked[0]+'" role="status"><b>'+gl([['TRUST LOST','HALFWAY THERE','GREAT CALL'],['خسرنا ثقته','نص الطريق','قرار ممتاز']].map(function(x){return x[picked[0]]}))+'</b> '+gl(picked[2])+'</div>';
+   if(last)h+='<div class="g-real"><b>'+gl(['WHAT KARIM DID','كريم عمل إيه'])+'</b><p>'+gl(c.r)+'</p></div>';
+   h+='<button type="button" class="btn primary g-next" data-next>'+(last?gl(['FINISH CASE','إنهاء الحالة']):gl(['NEXT STEP','الخطوة التالية']))+'</button>';
+  }
+ }
+ h+='<p class="g-note">'+gl(['Scores are part of the game, not real company metrics.','النسب جزء من اللعبة وليست أرقاماً حقيقية لأي شركة.'])+'</p>';
+ box.innerHTML=h;
+ if(focusSel){var f=$(focusSel,box);if(f)f.focus({preventScroll:true});var top=box.getBoundingClientRect().top;if(focusSel!=='.g-next'&&(top<70||top>innerHeight*.6))box.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+}
+function shuffled(){return [0,1,2].sort(function(){return Math.random()-.5})}
+$('#game').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ var sfx=window.playComicSfx||function(){};
+ if(b.dataset.case!==undefined){G.c=+b.dataset.case;G.s=0;G.pick=-1;G.pts=0;G.sat=40;G.risk=65;G.order=shuffled();sfx('open');trackEvent('case_start',{case_id:G.c+1});renderGame('#gHead')}
+ else if(b.dataset.opt!==undefined){
+  G.pick=+b.dataset.opt;var s=CASES[G.c].s[G.s].o[G.pick][0];G.pts+=s;
+  G.sat=clamp(G.sat+[-18,6,26][s],0,100);G.risk=clamp(G.risk+[18,-6,-28][s],0,100);
+  sfx(s===2?'unlock':'tab');renderGame('.g-next');
+ }
+ else if(b.dataset.next!==undefined){
+  if(G.s===0){G.s=1;G.pick=-1;G.order=shuffled();renderGame('#gHead');return}
+  G.done[G.c]=Math.max(G.pts,G.done[G.c]||0);trackEvent('case_finish',{case_id:G.c+1,score:G.pts});
+  G.c=-1;var all=Object.keys(G.done).length===CASES.length;renderGame(all?'.g-end':'.g-case');
+  if(all&&window.buddyReact)window.buddyReact('CASES CLOSED!','خلصت الحالات!','Three customers handled! Want to talk about yours?','عاش! خلصت التلات حالات. تحب نتكلم عن عملائك إنت؟',{onceKey:'cases'});
+ }
+ else if(b.dataset.exit!==undefined){G.c=-1;renderGame('.g-case')}
+});
+
+/* ================= READER PICKER: a suggested route through the story ================= */
+var STOPS={missions:['The results','النتائج'],journey:['The career journey','الرحلة المهنية'],certifications:['Certificates','الشهادات'],contact:['Get in touch','التواصل'],rescue:['Save the Customer','أنقذ العميل'],superpowers:['Skill map','خريطة المهارات'],creative:['Behind the mic','خلف الميكروفون'],lens:['Photography','التصوير'],universe:['Creative universe','العالم الإبداعي']};
+var READERS={
+ recruiter:{l:['I AM HIRING','بوظّف'],d:['Results first, then experience','النتائج أولاً ثم الخبرة'],r:['missions','journey','certifications','contact'],b:['The numbers come first. In a hurry? Hit 30s Brief up top.','هتبدأ بالأرقام على طول. ولو مستعجل، دوس على ملخص الـ 30 ثانية فوق.'],c:['DISCUSS A ROLE','ناقش معي وظيفة'],m:['Hi Karim, I am hiring and would like to discuss a CX / Customer Success role with you.','أهلاً كريم، عندي فرصة في تجربة أو نجاح العملاء وحابب أناقشها معاك.']},
+ leader:{l:['I LEAD A CX TEAM','بقود فريق CX'],d:['See how I think and work','شوف بفكر وبشتغل إزاي'],r:['rescue','superpowers','missions','contact'],b:['Start with three real cases and see how we would handle them.','ابدأ بتلات مواقف حقيقية، وشوف هنتصرف فيها إزاي.'],c:['TALK CX WITH ME','نتكلم في الـ CX'],m:['Hi Karim, I lead a CX team and would like to talk about how you work.','أهلاً كريم، بقود فريق تجربة عملاء وحابب نتكلم عن طريقة شغلك.']},
+ creator:{l:['I AM HERE FOR CONTENT','مهتم بالمحتوى'],d:['Voice, video and photos','صوت وفيديو وصور'],r:['creative','lens','universe','contact'],b:['Straight to the mic, then! Kora Fi El Out is waiting.','يبقى على الميكروفون على طول! كورة في الأوت مستنياك.'],c:['CREATE WITH ME','نعمل محتوى سوا'],m:['Hi Karim, I saw your creative work and would like to collaborate.','أهلاً كريم، شفت شغلك الإبداعي وحابب نتعاون.']},
+ curious:{l:['JUST CURIOUS','بتفرّج'],d:['A bit of everything','شوية من كل حاجة'],r:['journey','rescue','creative','contact'],b:['Good choice. A bit of story, a bit of play.','اختيار حلو! شوية حكاية وشوية لعب.'],c:['SAY HI','سلّم عليّ'],m:['Hi Karim, I enjoyed your comic portfolio!','أهلاً كريم، عجبني موقعك الكوميكس!']}
+};
+var reader='';try{reader=sessionStorage.getItem('karim-reader')||''}catch(e){}
+if(!READERS[reader])reader='';
+function renderReader(){
+ var R=READERS[reader],arrow=currentLanguage==='ar'?' ←':' →';
+ $('#pick').innerHTML='<div class="pk-in"><h2>'+gl(['WHO IS READING?','مين بيقرأ؟'])+'</h2><div class="pk-btns">'+Object.keys(READERS).map(function(k){var x=READERS[k];return '<button type="button" data-reader="'+k+'" aria-pressed="'+(k===reader)+'"><b>'+gl(x.l)+'</b><span>'+gl(x.d)+'</span></button>'}).join('')+'</div>'+
+  (R?'<div class="pk-route"><span>'+gl(['YOUR ROUTE','مسارك'])+'</span>'+R.r.map(function(id,i){return '<a href="#'+id+'"><i>'+(i+1)+'</i>'+gl(STOPS[id])+'</a>'}).join('')+'<button type="button" data-reader="">'+gl(['CLEAR','إلغاء'])+'</button></div>':'<p class="pk-skip">'+gl(['Pick one for a shorter route, or just keep scrolling.','اختار عشان نرشّحلك مسار أقصر، أو كمّل سكرول عادي.'])+'</p>')+'</div>';
+ $$('.route-next').forEach(function(n){n.remove()});
+ $$('.pg').forEach(function(p){p.classList.remove('on-route')});
+ if(R)R.r.slice(0,-1).forEach(function(id,i){
+  var sec=$('#'+id),a=document.createElement('a'),nx=R.r[i+1];
+  a.className='cliff route-next';a.href='#'+nx;a.setAttribute('data-own-lang','');
+  a.innerHTML='<span class="cl-tag">'+gl(['YOUR ROUTE','مسارك'])+' '+(i+1)+'/'+R.r.length+'</span><span class="cl-txt">'+gl(['Next stop: ','المحطة الجاية: '])+gl(STOPS[nx])+'</span><span class="cl-go">'+gl(['CONTINUE','كمّل'])+arrow+'</span>';
+  sec.classList.add('on-route');$('.sheet',sec).insertBefore(a,$('.pgno',sec));
+ });
+ var cta=$('#roleCta');
+ cta.textContent=R?gl(R.c):gl(['WHATSAPP ME','راسلني على WhatsApp']);
+ cta.href=R?waLink(gl(R.m)):'https://wa.me/201050956809';
+}
+$('#pick').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ reader=b.dataset.reader;try{sessionStorage.setItem('karim-reader',reader)}catch(x){}
+ renderReader();
+ var f=$('#pick '+(reader?'[data-reader="'+reader+'"]':'button'));if(f)f.focus({preventScroll:true});
+ if(reader){trackEvent('reader_pick',{reader:reader});var m=READERS[reader].b;if(window.buddyReact)window.buddyReact('YOUR ROUTE','مسارك',m[0],m[1])}
+});
+document.addEventListener('click',function(e){if(e.target.closest('.route-next,.pk-route a')&&window.lockBuddyNav)window.lockBuddyNav(1500)});
+
 $('#langToggle').addEventListener('click',function(){if(window.playComicSfx)window.playComicSfx('tab');setLanguage(currentLanguage==='en'?'ar':'en',true)});
 setLanguage(currentLanguage,false);
 
