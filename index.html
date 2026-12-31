@@ -1099,7 +1099,7 @@ footer{padding-bottom:96px}
         <div class="ba-title" id="baTitle">IMPACT SIMULATOR: BEFORE VS. AFTER</div>
         <div class="ba-tabs" role="group" aria-label="Select impact case">
           <button class="ba-tab" type="button" data-ba="0" aria-pressed="true">KANZ CHURN</button>
-          <button class="ba-tab" type="button" data-ba="1" aria-pressed="false">TGC HANDLING TIME</button>
+          <button class="ba-tab" type="button" data-ba="1" aria-pressed="false">TGC RESOLUTION TIME</button>
         </div>
       </div>
       <div class="ba-stage" id="baStage" data-phase="before">
@@ -1426,15 +1426,15 @@ var XP=[
   tags:['CX Management','Customer Retention','Agent Coaching & Training','Support Team Leadership']},
  {co:'TGC',tabCo:'TGC',short:'SME',role:'Subject Matter Expert',promo:'Promoted from Customer Service Agent',per:'March 2024 - September 2024',loc:'Saudi Arabia | Remote',img:'crop-team',pos:'50% 40%',tint:'#f59e0b',w:['#1!','Ranked #1 among agents','left:14px;bottom:44px'],
   sum:'Top-ranked agent and product expert delivering bilingual Arabic/English support at high volume.',
-  ach:['Ranked #1 among agents after resolving 30,836+ customer inquiries within 12 months across Agent and SME roles.',
+  ach:['Ranked #1 among agents after resolving 30,836+ customer inquiries within 12 months across the SME and CX Manager roles.',
    'Achieved 77.1% CSAT, exceeding the team average by 12.1%.',
-   'Improved resolution workflow, reducing handling time from 8 hours to 4.9 hours, a 38.8% improvement.',
+   'Improved support workflow, reducing full resolution time from 8 hours to 4.9 hours, a 38.8% improvement.',
    'Maintained 88.6% First Contact Resolution (FCR).',
    'Processed 120+ daily Zendesk tickets while maintaining 98% SLA compliance.',
    'Maintained 99.2% CRM data accuracy across customer records.',
    'Drove 25% sales growth through strategic product recommendations and customer follow-ups.',
    'Provided bilingual Arabic/English support across 3 product lines and developed strong product expertise across 250+ SKUs.'],
-  met:['#1 among agents','30,836+ inquiries','77.1% CSAT','8h → 4.9h handling','88.6% FCR','98% SLA','99.2% CRM accuracy'],
+  met:['#1 among agents','30,836+ inquiries','77.1% CSAT','8h → 4.9h resolution','88.6% FCR','98% SLA','99.2% CRM accuracy'],
   tags:['Zendesk','SLA Management','CSAT','FCR','Ticket Management','Arabic / English']},
  {co:'TGC',tabCo:'TGC',short:'CS Agent',role:'Customer Service Agent',per:'September 2023 - March 2024',loc:'Saudi Arabia | Remote',img:'crop-voice',pos:'45% 40%',tint:'#0891b2',w:['DING!','~250 inquiries a day','right:14px;bottom:44px'],
   sum:'Frontline omnichannel support for three e-commerce brands across nine communication channels.',
@@ -1473,15 +1473,15 @@ var BA_CASES=[
   sumEn:'Cut customer churn from 56% to 27% within six months at KANZ through structured daily retention workflows.',
   sumAr:'خفض معدل فقد العملاء من 56% إلى 27% خلال ستة أشهر في KANZ عبر عمليات يومية منظمة للاحتفاظ بالعملاء.'},
  {id:'tgc_handling',from:8.0,to:4.9,dec:1,unit:'h',unitAr:' س',max:9.0,
-  lblEn:'AVG HANDLING TIME',lblAr:'متوسط وقت المعالجة',
+  lblEn:'AVG RESOLUTION TIME',lblAr:'متوسط وقت الحل',
   bNoteEn:'Heavy multi-brand ticket backlog averaging 8.0 hours per case.',
   bNoteAr:'تراكم كبير للتذاكر عبر عدة علامات تجارية بمتوسط 8.0 ساعات للحالة.',
   mNoteEn:'Standardized Zendesk triage, escalation tracking, and cross-functional documentation.',
   mNoteAr:'توحيد فرز تذاكر Zendesk ومتابعة التصعيدات وتطوير وضوح التوثيق بين الفرق.',
-  aNoteEn:'Handling time dropped to 4.9h (38.8% faster) with 98% SLA compliance and 88.6% FCR.',
-  aNoteAr:'انخفض وقت المعالجة إلى 4.9 ساعات (أسرع بـ 38.8%) مع التزام SLA بنسبة 98% وFCR بنسبة 88.6%.' ,
-  sumEn:'Reduced handling time from 8 hours to 4.9 hours at TGC while maintaining 98% SLA and 88.6% FCR.',
-  sumAr:'خفض وقت المعالجة من 8 ساعات إلى 4.9 ساعات في TGC مع الحفاظ على التزام SLA بنسبة 98% وFCR بنسبة 88.6%.'}
+  aNoteEn:'Resolution time dropped to 4.9h (38.8% faster) with 98% SLA compliance and 88.6% FCR.',
+  aNoteAr:'انخفض وقت الحل إلى 4.9 ساعات (أسرع بـ 38.8%) مع التزام SLA بنسبة 98% وFCR بنسبة 88.6%.' ,
+  sumEn:'Reduced resolution time from 8 hours to 4.9 hours at TGC while maintaining 98% SLA and 88.6% FCR.',
+  sumAr:'خفض وقت الحل من 8 ساعات إلى 4.9 ساعات في TGC مع الحفاظ على التزام SLA بنسبة 98% وFCR بنسبة 88.6%.'}
 ];
 
 var MIS=[
@@ -1500,7 +1500,7 @@ var MIS=[
  ['04','HIGH-VOLUME OPS',{to:120,suf:'+'},'Processed 120+ daily Zendesk tickets with 98% SLA compliance.','scene-kout','50% 22%',
   'Sustaining response speed and accuracy under heavy daily omnichannel ticket loads.',
   'Standardized Zendesk triage, escalation tracking, and resolution workflows.',
-  'Maintained 98% SLA compliance and reduced handling time from 8h to 4.9h (38.8% faster).'],
+  'Maintained 98% SLA compliance and reduced resolution time from 8h to 4.9h (38.8% faster).'],
  ['05','DOCS UPGRADE',{to:40,suf:'%'},'Improved product documentation clarity by 40% at TGC.','crop-creative','50% 40%',
   'Documentation gaps slowed down troubleshooting and created repeat customer contacts.',
   'Collaborated cross-functionally to reorganize and clarify product knowledge resources.',
@@ -2696,7 +2696,7 @@ Object.assign(AR_UI,{
  'Ranked #1 among agents and achieved 77.1% CSAT (+12.1% above team average).':'تحقيق المركز الأول بين الموظفين وبلوغ CSAT بنسبة 77.1%، أعلى من متوسط الفريق بـ12.1%.',
  'Sustaining response speed and accuracy under heavy daily omnichannel ticket loads.':'الحفاظ على سرعة الاستجابة ودقتها مع أحجام كبيرة من التذاكر اليومية متعددة القنوات.',
  'Standardized Zendesk triage, escalation tracking, and resolution workflows.':'توحيد آليات فرز التذاكر ومتابعة التصعيدات وسير عمل الحل عبر Zendesk.',
- 'Maintained 98% SLA compliance and reduced handling time from 8h to 4.9h (38.8% faster).':'الحفاظ على التزام SLA بنسبة 98% وخفض وقت المعالجة من 8 ساعات إلى 4.9 ساعات (تحسن 38.8%).',
+ 'Maintained 98% SLA compliance and reduced resolution time from 8h to 4.9h (38.8% faster).':'الحفاظ على التزام SLA بنسبة 98% وخفض وقت الحل من 8 ساعات إلى 4.9 ساعات (تحسن 38.8%).',
  'Documentation gaps slowed down troubleshooting and created repeat customer contacts.':'تسببت فجوات التوثيق في إبطاء استكشاف المشكلات وزيادة تواصل العملاء المتكرر.',
  'Collaborated cross-functionally to reorganize and clarify product knowledge resources.':'التعاون مع فرق متعددة لإعادة تنظيم وتوضيح مصادر المعرفة الخاصة بالمنتجات.',
  'Improved clarity by 40%, reducing information gaps and speeding up issue resolution.':'تحسين الوضوح بنسبة 40%، وتقليل فجوات المعلومات وتسريع حل المشكلات.',
@@ -2725,9 +2725,9 @@ Object.assign(AR_UI,{
  'Reduced customer churn by 22% through targeted retention initiatives and structured customer engagement processes.':'خفض معدل فقد العملاء بنسبة 22% عبر مبادرات موجهة للاحتفاظ بالعملاء وعمليات منظمة لتعزيز التفاعل.',
  'Improved product documentation clarity by 40% through cross-functional collaboration, reducing information gaps and supporting faster customer issue resolution.':'تحسين وضوح توثيق المنتجات بنسبة 40% من خلال التعاون بين الفرق، وتقليل فجوات المعلومات ودعم حل مشكلات العملاء بسرعة أكبر.',
  'Mentored and supported 15+ customer service agents, contributing to a 35% improvement in the team’s average resolution time through coaching, knowledge sharing, and performance guidance.':'تدريب ودعم أكثر من 15 موظفاً في خدمة العملاء، والمساهمة في تحسين متوسط وقت الحل للفريق بنسبة 35% من خلال التوجيه ومشاركة المعرفة ومتابعة الأداء.',
- 'Ranked #1 among agents after resolving 30,836+ customer inquiries within 12 months across Agent and SME roles.':'تحقيق المركز الأول بين الموظفين بعد معالجة أكثر من 30,836 استفساراً خلال 12 شهراً في دوري الموظف والخبير المتخصص.',
+ 'Ranked #1 among agents after resolving 30,836+ customer inquiries within 12 months across the SME and CX Manager roles.':'تحقيق المركز الأول بين الموظفين بعد معالجة أكثر من 30,836 استفساراً خلال 12 شهراً في دوري الخبير المتخصص ومدير تجربة العملاء.',
  'Achieved 77.1% CSAT, exceeding the team average by 12.1%.':'تحقيق CSAT بنسبة 77.1%، متجاوزاً متوسط الفريق بمقدار 12.1%.',
- 'Improved resolution workflow, reducing handling time from 8 hours to 4.9 hours, a 38.8% improvement.':'تحسين سير عمل معالجة الطلبات وخفض وقت المعالجة من 8 ساعات إلى 4.9 ساعات، بتحسن قدره 38.8%.',
+ 'Improved support workflow, reducing full resolution time from 8 hours to 4.9 hours, a 38.8% improvement.':'تحسين سير عمل معالجة الطلبات وخفض وقت الحل من 8 ساعات إلى 4.9 ساعات، بتحسن قدره 38.8%.',
  'Maintained 88.6% First Contact Resolution (FCR).':'الحفاظ على معدل حل من أول تواصل (FCR) بنسبة 88.6%.',
  'Processed 120+ daily Zendesk tickets while maintaining 98% SLA compliance.':'معالجة أكثر من 120 تذكرة يومياً عبر Zendesk مع الحفاظ على التزام SLA بنسبة 98%.',
  'Maintained 99.2% CRM data accuracy across customer records.':'الحفاظ على دقة بيانات CRM بنسبة 99.2% في سجلات العملاء.',
@@ -2782,7 +2782,7 @@ Object.assign(AR_UI,{
  'Ranked #1 among agents and achieved 77.1% CSAT (+12.1% above team average).':'تحقيق المركز الأول بين الموظفين وبلوغ CSAT بنسبة 77.1%، أعلى من متوسط الفريق بـ12.1%.',
  'Sustaining response speed and accuracy under heavy daily omnichannel ticket loads.':'الحفاظ على سرعة الاستجابة ودقتها مع أحجام كبيرة من التذاكر اليومية متعددة القنوات.',
  'Standardized Zendesk triage, escalation tracking, and resolution workflows.':'توحيد آليات فرز التذاكر ومتابعة التصعيدات وسير عمل الحل عبر Zendesk.',
- 'Maintained 98% SLA compliance and reduced handling time from 8h to 4.9h (38.8% faster).':'الحفاظ على التزام SLA بنسبة 98% وخفض وقت المعالجة من 8 ساعات إلى 4.9 ساعات (تحسن 38.8%).',
+ 'Maintained 98% SLA compliance and reduced resolution time from 8h to 4.9h (38.8% faster).':'الحفاظ على التزام SLA بنسبة 98% وخفض وقت الحل من 8 ساعات إلى 4.9 ساعات (تحسن 38.8%).',
  'Documentation gaps slowed down troubleshooting and created repeat customer contacts.':'تسببت فجوات التوثيق في إبطاء استكشاف المشكلات وزيادة تواصل العملاء المتكرر.',
  'Collaborated cross-functionally to reorganize and clarify product knowledge resources.':'التعاون مع فرق متعددة لإعادة تنظيم وتوضيح مصادر المعرفة الخاصة بالمنتجات.',
  'Improved clarity by 40%, reducing information gaps and speeding up issue resolution.':'تحسين الوضوح بنسبة 40%، وتقليل فجوات المعلومات وتسريع حل المشكلات.',
@@ -2791,7 +2791,7 @@ Object.assign(AR_UI,{
  'Improved average resolution time by 35% and reduced customer churn by 22%.':'تحسين متوسط وقت الحل بنسبة 35% وخفض فقد العملاء بنسبة 22%.'
 });
 Object.assign(AR_UI,{
- 'Reduced handling time from 8 hours to 4.9 hours at TGC while maintaining 98% SLA and 88.6% FCR.':'خفض وقت المعالجة من 8 ساعات إلى 4.9 ساعات في TGC مع الحفاظ على التزام SLA بنسبة 98% وFCR بنسبة 88.6%.',
+ 'Reduced resolution time from 8 hours to 4.9 hours at TGC while maintaining 98% SLA and 88.6% FCR.':'خفض وقت الحل من 8 ساعات إلى 4.9 ساعات في TGC مع الحفاظ على التزام SLA بنسبة 98% وFCR بنسبة 88.6%.',
  'SHOT 01':'لقطة 01','SHOT 02':'لقطة 02','SHOT 03':'لقطة 03','SHOT 04':'لقطة 04','SHOT 05':'لقطة 05',
  'KOUT FOOD GROUP':'مجموعة KOUT FOOD','KOUT FOOD':'KOUT FOOD',
  '50-1,000 subscribers':'500-1,000 مشترك','20-50 onboarded / month':'20-50 عميلاً جديداً شهرياً','50-100 escalations / month':'50-100 تصعيد شهرياً',
@@ -2832,8 +2832,8 @@ Object.assign(AR_UI,{
  '30s':'ملخص',
  '30s Brief':'ملخص 30 ثانية',
  'KANZ CHURN':'معدل فقد عملاء KANZ',
- 'TGC HANDLING TIME':'وقت المعالجة في TGC',
- 'AVG HANDLING TIME':'متوسط وقت المعالجة',
+ 'TGC RESOLUTION TIME':'وقت الحل في TGC',
+ 'AVG RESOLUTION TIME':'متوسط وقت الحل',
  'SHOW MINI KARIM':'إظهار كريم الصغير',
  'Copied!':'تم النسخ!',
  'Drag the impact slider and flip the 6 mission cards to see how the numbers were achieved.':'حرّك شريط التأثير واقلب البطاقات الست لترى كيف تحققت هذه الأرقام.',
@@ -2863,7 +2863,7 @@ Object.assign(AR_UI,{
  '#1 among agents':'المركز #1 بين الموظفين',
  '30,836+ inquiries':'30,836+ استفساراً',
  '77.1% CSAT':'77.1% CSAT',
- '8h → 4.9h handling':'المعالجة: 8س ← 4.9س',
+ '8h → 4.9h resolution':'الحل: 8س ← 4.9س',
  '88.6% FCR':'88.6% حل من أول تواصل',
  '98% SLA':'98% التزام SLA',
  '99.2% CRM accuracy':'99.2% دقة CRM',
